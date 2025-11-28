@@ -1,0 +1,71 @@
+<div class="dialog-body">
+  <div class="dialog-content">
+    <div class="col-12 mb-2">
+      <div class="flex flex-column min-w-max pb-4">
+        <div class="grid">
+          <span class="font-semibold col-12 md:col-3 xl:col-3">Descrição:</span>
+          <span class="col-12 md:col-9 xl:col-9">{{ prazo?.titulo }}</span>
+        </div>
+        <div class="grid">
+          <span class="font-semibold col-12 md:col-3 xl:col-3"
+            >Data Limite:</span
+          >
+          <span class="col-12 md:col-9 xl:col-9">{{
+            prazo?.dataLimite | date : "dd/MM/yyyy"
+          }}</span>
+        </div>
+        <div class="grid">
+          <span class="font-semibold col-12 md:col-3 xl:col-3">Alerta:</span>
+          <span class="col-12 md:col-9 xl:col-9"
+            >{{ prazo?.alerta }} {{ prazo?.tipoAlertaDescricao }}</span
+          >
+        </div>
+        <div class="grid">
+          <span class="font-semibold col-12 md:col-3 xl:col-3"
+            >Responsável:</span
+          >
+          <span class="col-12 md:col-9 xl:col-9">{{ prazo?.responsavel }}</span>
+        </div>
+        <div class="grid">
+          <span class="font-semibold col-12 md:col-3 xl:col-3"
+            >{{ prazo?.caso?.processo ? "Processo" : "Caso" }}:</span
+          >
+          <span class="col-12 md:col-9 xl:col-9"
+            ><a
+              [routerLink]="[
+                '/casos-processos/visualizar/' +
+                  (prazo?.caso?.processo ? 'processo' : 'caso'),
+                prazo?.caso?.id
+              ]"
+              routerLinkActive="router-link-active"
+              class="link"
+              >{{ prazo?.caso?.titulo }}</a
+            ></span
+          >
+        </div>
+        <div class="grid">
+          <span class="font-semibold col-12 md:col-3 xl:col-3"
+            >Observação:</span
+          >
+          <span class="col-12 md:col-9 xl:col-9">{{ prazo?.observacao }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="p-dialog-footer dialog-footer">
+    <p-button
+      type="button"
+      label="Editar"
+      icon="fa-solid fa-edit"
+      styleClass="p-button-secondary"
+      (click)="editar()"
+    />
+    <p-button
+      type="button"
+      label="Fechar"
+      icon="fa-solid fa-close"
+      styleClass="p-button-secondary"
+      (click)="fechar()"
+    />
+  </div>
+</div>

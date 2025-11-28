@@ -1,0 +1,308 @@
+<div class="grid">
+  <div class="col-12">
+    <div class="card flex justify-content-between align-items-center p-3">
+      <div class="flex align-items-center">
+        <p-button
+          icon="fa-solid fa-chevron-left"
+          styleClass="p-button-rounded p-button-secondary p-button-text mr-2"
+          pTooltip="Listagem"
+          (click)="lista()"
+        ></p-button>
+        <i class="fa-solid fa-user text-xl mr-2"></i>
+        <h4 class="m-0">Visualizar Contato</h4>
+      </div>
+      <button
+        pButton
+        pRipple
+        label="Editar"
+        icon="fa-solid fa-edit"
+        class="p-button-primary mr-2"
+        (click)="editar()"
+      ></button>
+    </div>
+  </div>
+</div>
+
+<div class="card py-2 px-4 md:px-4">
+  <p-tabView class="col-12">
+    <p-tabPanel header="Cadastro">
+      <div class="flex flex-column mt-5 border-bottom-1 min-w-max pb-4">
+        <div class="flex justify-content-start align-items-center mb-2">
+          <span class="font-semibold label">Perfil:</span>
+          <span>{{ pessoa?.perfilDescricao }}</span>
+        </div>
+        <div class="flex justify-content-start align-items-center mb-2">
+          <span class="font-semibold label"
+            >{{ pessoa?.tipoPessoa == 0 ? "Nome" : "Razão Social" }}:</span
+          >
+          <span>{{ pessoa?.razaoSocial }}</span>
+        </div>
+        <div class="flex justify-content-start align-items-center mb-2">
+          <span class="font-semibold label"
+            >{{ pessoa?.tipoPessoa == 0 ? "Apelido" : "Nome Fantasia" }}:</span
+          >
+          <span>{{ pessoa?.nomeFantasia }}</span>
+        </div>
+        <div class="flex justify-content-start align-items-center mb-2">
+          <span class="font-semibold label">Nascimento:</span>
+          <span>{{
+            pessoa?.complemento?.nascimento | date : "dd/MM/yyyy"
+          }}</span>
+        </div>
+        <div class="flex justify-content-start align-items-center mb-2">
+          <span class="font-semibold label">Estado Civil:</span>
+          <span>{{ pessoa?.complemento?.estadoCivil }}</span>
+        </div>
+      </div>
+      <div
+        class="flex flex-column mt-5 border-bottom-1 min-w-max pb-4"
+        *ngIf="possuiContatos"
+      >
+        <div
+          class="flex justify-content-start align-items-center mb-2"
+          *ngFor="let email of pessoa?.emails"
+        >
+          <span class="font-semibold label"
+            >Email {{ email.tipoEmailDescricao }}:</span
+          >
+          <span>{{ email.valor }}</span>
+        </div>
+        <div
+          class="flex justify-content-start align-items-center mb-2"
+          *ngFor="let telefone of pessoa?.telefones"
+        >
+          <span class="font-semibold label"
+            >{{ telefone.tipoTelefoneDescricao }}:</span
+          >
+          <span
+            >{{ telefone.numero
+            }}{{
+              telefone.operadora != "" ? " / " + telefone.operadora : ""
+            }}</span
+          >
+        </div>
+        <div
+          class="flex justify-content-start align-items-center mb-2"
+          *ngFor="let site of pessoa?.sites"
+        >
+          <span class="font-semibold label">Site:</span>
+          <span>{{ site.valor }}</span>
+        </div>
+      </div>
+      <div
+        class="flex flex-column mt-5 border-bottom-1 min-w-max pb-4"
+        *ngIf="(pessoa?.enderecos?.length ?? 0) > 0"
+      >
+        <div
+          class="flex justify-content-start align-items-center mb-2"
+          *ngFor="let endereco of pessoa?.enderecos"
+        >
+          <span class="font-semibold label">Endereço:</span>
+          <span>{{ enderecoFormatado(endereco.id) }}</span>
+        </div>
+      </div>
+      <div class="flex flex-column mt-5 border-bottom-1 min-w-max pb-4">
+        <div class="flex justify-content-start align-items-center mb-2">
+          <span class="font-semibold label"
+            >{{ pessoa?.tipoPessoa == 0 ? "CPF" : "CNPJ" }}:</span
+          >
+          <span *ngIf="pessoa?.tipoPessoa == 0">{{
+            pessoa?.documentacao?.inscricaoFederal ?? ""
+              | mask : "000.000.000-00"
+          }}</span>
+          <span *ngIf="pessoa?.tipoPessoa == 1">{{
+            pessoa?.documentacao?.inscricaoFederal ?? ""
+              | mask : "00.000.000/0000-00"
+          }}</span>
+        </div>
+        <ng-container *ngIf="pessoa?.tipoPessoa == 0">
+          <div class="flex justify-content-start align-items-center mb-2">
+            <span class="font-semibold label">RG:</span>
+            <span>{{ pessoa?.documentacao?.rg }}</span>
+          </div>
+          <div class="flex justify-content-start align-items-center mb-2">
+            <span class="font-semibold label">CTPS:</span>
+            <span>{{ pessoa?.documentacao?.ctps }}</span>
+          </div>
+          <div class="flex justify-content-start align-items-center mb-2">
+            <span class="font-semibold label">Nascimento:</span>
+            <span>{{
+              pessoa?.complemento?.nascimento | date : "dd/MM/yyyy"
+            }}</span>
+          </div>
+          <div class="flex justify-content-start align-items-center mb-2">
+            <span class="font-semibold label">PIS:</span>
+            <span>{{ pessoa?.documentacao?.pis }}</span>
+          </div>
+          <div class="flex justify-content-start align-items-center mb-2">
+            <span class="font-semibold label">Título de Eleitor:</span>
+            <span>{{ pessoa?.documentacao?.tituloEleitor }}</span>
+          </div>
+          <div class="flex justify-content-start align-items-center mb-2">
+            <span class="font-semibold label">CNH:</span>
+            <span>{{ pessoa?.documentacao?.cnh }}</span>
+          </div>
+          <div class="flex justify-content-start align-items-center mb-2">
+            <span class="font-semibold label">Passaporte:</span>
+            <span>{{ pessoa?.documentacao?.passaporte }}</span>
+          </div>
+          <div class="flex justify-content-start align-items-center mb-2">
+            <span class="font-semibold label">Certidão de Reservista:</span>
+            <span>{{ pessoa?.documentacao?.certidaoReservista }}</span>
+          </div>
+        </ng-container>
+        <ng-container *ngIf="pessoa?.tipoPessoa == 1">
+          <div class="flex justify-content-start align-items-center mb-2">
+            <span class="font-semibold label">Inscrição Estadual:</span>
+            <span>{{ pessoa?.documentacao?.inscricaoEstadual }}</span>
+          </div>
+          <div class="flex justify-content-start align-items-center mb-2">
+            <span class="font-semibold label">Inscrição Municipal:</span>
+            <span>{{ pessoa?.documentacao?.inscricaoMunicipal }}</span>
+          </div>
+          <div class="flex justify-content-start align-items-center mb-2">
+            <span class="font-semibold label">Optante Simples Nacional:</span>
+            <span>{{
+              pessoa?.documentacao?.optanteSimples ? "Sim" : "Não"
+            }}</span>
+          </div>
+        </ng-container>
+      </div>
+      <div class="flex flex-column mt-5 border-bottom-1 min-w-max pb-4">
+        <ng-container *ngIf="pessoa?.tipoPessoa == 0">
+          <div class="flex justify-content-start align-items-center mb-2">
+            <span class="font-semibold label">Atividade Econômica:</span>
+            <span>{{ pessoa?.complemento?.atividadeEconomica }}</span>
+          </div>
+          <div class="flex justify-content-start align-items-center mb-2">
+            <span class="font-semibold label">Nome do Pai:</span>
+            <span>{{ pessoa?.complemento?.nomePai }}</span>
+          </div>
+          <div class="flex justify-content-start align-items-center mb-2">
+            <span class="font-semibold label">Nome da Mãe:</span>
+            <span>{{ pessoa?.complemento?.nomeMae }}</span>
+          </div>
+          <div class="flex justify-content-start align-items-center mb-2">
+            <span class="font-semibold label">Naturalidade:</span>
+            <span>{{ pessoa?.complemento?.naturalidade }}</span>
+          </div>
+          <div class="flex justify-content-start align-items-center mb-2">
+            <span class="font-semibold label">Nacionalidade:</span>
+            <span>{{ pessoa?.complemento?.nacionalidade }}</span>
+          </div>
+        </ng-container>
+        <ng-container *ngIf="pessoa?.tipoPessoa == 1">
+          <div class="flex justify-content-start align-items-center mb-2">
+            <span class="font-semibold label">Contato:</span>
+            <span>{{ pessoa?.complemento?.empresa }}</span>
+          </div>
+          <div class="flex justify-content-start align-items-center mb-2">
+            <span class="font-semibold label">Cargo:</span>
+            <span>{{ pessoa?.complemento?.profissao }}</span>
+          </div>
+        </ng-container>
+        <div class="flex justify-content-start align-items-center mb-2">
+          <span class="font-semibold label">Comentários:</span>
+          <span>{{ pessoa?.complemento?.comentarios }}</span>
+        </div>
+      </div>
+      <div class="flex flex-column mt-5 border-bottom-1 min-w-max pb-4">
+        <div class="flex justify-content-start align-items-center mb-2">
+          <span class="font-semibold label">Conta Bancária:</span>
+          <span>{{ pessoa?.complemento?.contaBancaria?.conta }}</span>
+        </div>
+        <div class="flex justify-content-start align-items-center mb-2">
+          <span class="font-semibold label">Banco:</span>
+          <span>{{ pessoa?.complemento?.contaBancaria?.banco }}</span>
+        </div>
+        <div class="flex justify-content-start align-items-center mb-2">
+          <span class="font-semibold label">Agência:</span>
+          <span>{{ pessoa?.complemento?.contaBancaria?.agencia }}</span>
+        </div>
+        <div class="flex justify-content-start align-items-center mb-2">
+          <span class="font-semibold label">Conta:</span>
+          <span>{{ pessoa?.complemento?.contaBancaria?.conta }}</span>
+        </div>
+        <div class="flex justify-content-start align-items-center mb-2">
+          <span class="font-semibold label">Chave Pix:</span>
+          <span>{{ pessoa?.complemento?.contaBancaria?.pix }}</span>
+        </div>
+      </div>
+    </p-tabPanel>
+    <p-tabPanel header="Atendimentos">
+      <div class="mt-4">
+        <app-atendimentos-tabela
+          [pessoaId]="pessoa?.id"
+        ></app-atendimentos-tabela>
+      </div>
+    </p-tabPanel>
+    <p-tabPanel header="Processos">
+      <div class="mt-4">
+        <app-casos-tabela [pessoaId]="pessoa?.id"></app-casos-tabela>
+      </div>
+    </p-tabPanel>
+    <p-tabPanel header="Notas" *ngIf="(notas?.length ?? 0) > 0">
+      <div
+        class="flex flex-column mt-5 border-bottom-1 min-w-max pb-4"
+        *ngFor="let nota of notas"
+      >
+        <div class="flex justify-content-start align-items-center mb-2">
+          <span class="font-semibold label">Incluído Por:</span>
+          <span
+            >{{ nota.criadoPor }} em
+            {{ nota.data | date : "dd/MM/yyyy - hh:mm:ss" }}</span
+          >
+        </div>
+        <div
+          class="flex justify-content-start align-items-center mb-2"
+          *ngIf="nota.alteradoPor != null"
+        >
+          <span class="font-semibold label">Alterado Por:</span>
+          <span
+            >{{ nota.alteradoPor }} em
+            {{ nota.alteradoEm | date : "dd/MM/yyyy - hh:mm:ss" }}</span
+          >
+        </div>
+        <div class="flex justify-content-start align-items-center mb-2">
+          <span class="font-semibold label">Título:</span>
+          <span>{{ nota.titulo }}</span>
+        </div>
+        <div class="flex justify-content-start align-items-center mb-2">
+          <span class="font-semibold label">Descrição:</span>
+          <span>{{ nota.descricao }}</span>
+        </div>
+      </div>
+    </p-tabPanel>
+    <p-tabPanel
+      header="Credenciais"
+      *ngIf="(pessoa?.credenciais?.length ?? 0) > 0"
+    >
+      <div
+        class="flex flex-column mt-5 border-bottom-1 min-w-max pb-4"
+        *ngFor="let credencial of pessoa?.credenciais"
+      >
+        <div class="flex justify-content-start align-items-center mb-2">
+          <span class="font-semibold label">Descrição:</span>
+          <span>{{ credencial.descricao }}</span>
+        </div>
+        <div class="flex justify-content-start align-items-center mb-2">
+          <span class="font-semibold label">Usuário:</span>
+          <span>{{ credencial.usuario }}</span>
+        </div>
+        <div class="flex justify-content-start align-items-center mb-2">
+          <span class="font-semibold label">Senha:</span>
+          <span
+            pTooltip="Copiar Senha"
+            class="hand"
+            (click)="copiarSenha(credencial.senha ?? '')"
+            >{{ "*".repeat(credencial.senha?.length ?? 0) }}</span
+          >
+        </div>
+        <div class="flex justify-content-start align-items-center mb-2">
+          <span class="font-semibold label">Comentários:</span>
+          <span>{{ credencial.comentarios }}</span>
+        </div>
+      </div>
+    </p-tabPanel>
+  </p-tabView>
+</div>

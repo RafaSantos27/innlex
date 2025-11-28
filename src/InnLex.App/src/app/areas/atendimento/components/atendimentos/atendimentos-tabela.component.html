@@ -1,0 +1,183 @@
+<p-table
+  #table
+  [value]="data.list"
+  (onLazyLoad)="loadData($event)"
+  [lazy]="true"
+  [rows]="25"
+  [showCurrentPageReport]="true"
+  [rowsPerPageOptions]="[10, 25, 50]"
+  [totalRecords]="data.totalResults"
+  [paginator]="true"
+  currentPageReportTemplate="Exibindo {first} a {last} de {totalRecords} registro(s)"
+  [tableStyle]="{ 'min-width': '50rem' }"
+  styleClass="p-datatable-gridlines"
+  stateStorage="session"
+  [stateKey]="sessionKey"
+>
+  <ng-template pTemplate="caption">
+    <div class="flex justify-content-end">
+      <button
+        *ngIf="pessoaId() != null && this.clienteCriar != null"
+        pButton
+        label="Adicionar"
+        class="p-button-outlined p-button-success mr-2"
+        icon="fa-solid fa-plus"
+        (click)="adicionar()"
+      ></button>
+      <button
+        pButton
+        label="Limpar Filtros"
+        class="p-button-outlined"
+        icon="fa-solid fa-filter-circle-xmark"
+        (click)="table.clear()"
+      ></button>
+    </div>
+  </ng-template>
+  <ng-template pTemplate="header" let-columns>
+    <tr>
+      <th pSortableColumn="dataInicio">
+        <div class="flex justify-content-between align-items-center">
+          Início
+          <p-sortIcon field="dataInicio"></p-sortIcon>
+          <p-columnFilter
+            type="date"
+            field="dataInicio"
+            display="menu"
+            class="ml-auto"
+          ></p-columnFilter>
+        </div>
+      </th>
+      <th pSortableColumn="assunto">
+        <div class="flex justify-content-between align-items-center">
+          Assunto
+          <p-sortIcon field="assunto"></p-sortIcon>
+          <p-columnFilter
+            type="text"
+            field="assunto"
+            display="menu"
+            class="ml-auto"
+          ></p-columnFilter>
+        </div>
+      </th>
+      <th pSortableColumn="cliente" *ngIf="pessoaId() == null">
+        <div class="flex justify-content-between align-items-center">
+          Cliente
+          <p-sortIcon field="cliente"></p-sortIcon>
+          <p-columnFilter
+            type="text"
+            field="cliente"
+            display="menu"
+            class="ml-auto"
+          ></p-columnFilter>
+        </div>
+      </th>
+      <th *ngIf="pessoaId() != null">
+        <div class="flex justify-content-between align-items-center">
+          Cliente
+        </div>
+      </th>
+      <th pSortableColumn="prioridadeDescricao">
+        <div class="flex justify-content-between align-items-center">
+          Prioridade
+          <p-sortIcon field="prioridadeDescricao"></p-sortIcon>
+          <p-columnFilter
+            type="text"
+            field="prioridadeDescricao"
+            display="menu"
+            class="ml-auto"
+          ></p-columnFilter>
+        </div>
+      </th>
+      <th pSortableColumn="situacaoDescricao">
+        <div class="flex justify-content-between align-items-center">
+          Situação
+          <p-sortIcon field="situacaoDescricao"></p-sortIcon>
+          <p-columnFilter
+            type="text"
+            field="situacaoDescricao"
+            display="menu"
+            class="ml-auto"
+          ></p-columnFilter>
+        </div>
+      </th>
+      <th pSortableColumn="responsavel" *ngIf="pessoaId() == null">
+        <div class="flex justify-content-between align-items-center">
+          Responsável
+          <p-sortIcon field="responsavel"></p-sortIcon>
+          <p-columnFilter
+            type="text"
+            field="responsavel"
+            display="menu"
+            class="ml-auto"
+          ></p-columnFilter>
+        </div>
+      </th>
+      <th *ngIf="pessoaId() != null">
+        <div class="flex justify-content-between align-items-center">
+          Responsável
+        </div>
+      </th>
+      <th>
+        <div class="flex align-items-center justify-content-center">Ações</div>
+      </th>
+    </tr>
+  </ng-template>
+  <ng-template pTemplate="body" let-value let-columns="columns">
+    <tr>
+      <td>{{ value.dataInicio | date : "dd/MM/yyyy HH:mm" }}</td>
+      <td>
+        <a
+          (click)="visualizar($event, value.id)"
+          href="#"
+          routerLinkActive="router-link-active"
+          class="link"
+          >{{ value.assunto }}</a
+        >
+      </td>
+      <td>
+        <a
+          (click)="previewPessoa($event, value.clienteId)"
+          href="#"
+          routerLinkActive="router-link-active"
+          class="link"
+          >{{ value.cliente }}</a
+        >
+      </td>
+      <td class="text-center">
+        <p-tag
+          [severity]="
+            value?.prioridade == 0
+              ? 'success'
+              : value?.prioridade == 1
+              ? 'warning'
+              : 'danger'
+          "
+          [value]="
+            value?.prioridade == 0
+              ? 'Baixa'
+              : value?.prioridade == 1
+              ? 'Média'
+              : 'Alta'
+          "
+        ></p-tag>
+      </td>
+      <td class="text-center">
+        <p-tag
+          [severity]="value?.situacao == 0 ? 'info' : 'warning'"
+          [value]="value?.situacao == 0 ? 'Em Andamento' : 'Encerrado'"
+        ></p-tag>
+      </td>
+      <td>{{ value.responsavel }}</td>
+      <td class="flex align-items-center justify-content-center">
+        <p-button
+          styleClass="p-button-sm p-button-secondary"
+          icon="fa-solid fa-edit"
+          pTooltip="Editar"
+          (onClick)="editar(value.id)"
+        ></p-button>
+
+        &nbsp;
+      </td>
+    </tr>
+  </ng-template>
+</p-table>

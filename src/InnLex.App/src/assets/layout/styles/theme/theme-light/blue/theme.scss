@@ -1,0 +1,13 @@
+$primaryColor: #235ba4 !default;
+$primaryLightColor: #87cfe6 !default;
+$primaryDarkColor: #2076bc !default;
+$primaryDarkerColor: #235ba4 !default;
+$primaryTextColor: #ffffff !default;
+$primary500:#3c96d3 !default;
+
+$highlightBg: #EFF6FF !default;
+$highlightTextColor: $primaryDarkerColor !default;
+
+@import '../_variables';
+@import '../../designer/_components';
+@import '../_extensions';

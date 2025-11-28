@@ -1,0 +1,57 @@
+<div class="dialog-body">
+  <div class="dialog-content">
+    <div class="col-12 mb-2" [formGroup]="form!">
+      <div class="p-fluid p-formgrid grid">
+        <app-textarea-input
+          formControlName="descricao"
+          label="Descrição"
+          placeholder="Descrição da tarefa"
+          [rows]="3"
+          class="col-12"
+        ></app-textarea-input>
+        <app-date-input
+          formControlName="data"
+          label="Data"
+          class="col-6"
+        ></app-date-input>
+        <app-dropdown-input
+          formControlName="prioridade"
+          label="Prioridade"
+          [options]="prioridades"
+          class="col-6"
+        ></app-dropdown-input>
+        <app-processo-caso-atendimento-input
+          formControlName="casoAtendimento"
+          label="Processo, Caso ou Atendimento"
+          placeholder="Encontre o processo caso ou atendimento"
+          class="col-12"
+          (onchange)="casoAtendimentoSelecionado($event)"
+        ></app-processo-caso-atendimento-input>
+        <app-dropdown-input
+          formControlName="responsavel"
+          label="Responsável"
+          [options]="responsaveis"
+          optionValue="id"
+          optionLabel="nome"
+          class="col-6"
+        ></app-dropdown-input>
+      </div>
+    </div>
+  </div>
+  <div class="p-dialog-footer dialog-footer">
+    <p-button
+      type="button"
+      label="Salvar"
+      icon="fa-solid fa-save"
+      styleClass="p-button-secondary"
+      (click)="onSubmit()"
+    />
+    <p-button
+      type="button"
+      label="Fechar"
+      icon="fa-solid fa-close"
+      styleClass="p-button-secondary"
+      (click)="fechar()"
+    />
+  </div>
+</div>

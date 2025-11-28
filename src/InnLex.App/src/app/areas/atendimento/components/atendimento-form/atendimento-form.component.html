@@ -1,0 +1,108 @@
+<div class="grid">
+  <div class="col-12">
+    <div class="card flex justify-content-between align-items-center p-3">
+      <div class="flex align-items-center">
+        <p-button
+          icon="fa-solid fa-chevron-left"
+          styleClass="p-button-rounded p-button-secondary p-button-text mr-2"
+          pTooltip="Listagem"
+          (onClick)="lista()"
+        ></p-button>
+        <i class="fa-solid fa-comments text-xl mr-2"></i>
+        <h4 class="m-0">{{ actionName }} Atendimento</h4>
+      </div>
+      <button
+        pButton
+        pRipple
+        label="Salvar"
+        icon="fa-solid fa-floppy-disk"
+        class="p-button-primary mr-2"
+        (click)="validateAndSubmit()"
+      ></button>
+    </div>
+  </div>
+</div>
+
+<div class="grid" [formGroup]="form!">
+  <div class="col-12">
+    <div class="card p-fluid">
+      <ng-container formArrayName="clientes">
+        <ng-container
+          *ngFor="
+            let cliente of form?.controls?.clientes?.controls;
+            let i = index;
+            let first = first;
+            let last = last
+          "
+        >
+          <div class="p-fluid p-formgrid grid">
+            <app-pessoa-input
+              [formControlName]="i"
+              label="Clientes"
+              [hideLabel]="!first"
+              placeholder="Digite o nome do cliente"
+              ngClass="col-12 md:col-12"
+            >
+              <button
+                type="button"
+                pButton
+                class="p-button-secondary"
+                *ngIf="last"
+                (click)="addCliente(form!, null)"
+                pTooltip="Adicionar cliente"
+                tooltipPosition="left"
+              >
+                <i class="fa-solid fa-add"></i>
+              </button>
+              <button
+                type="button"
+                pButton
+                class="p-button-secondary"
+                *ngIf="(form?.controls?.clientes?.length ?? 0) > 1"
+                (click)="form!.controls.clientes.removeAt(i)"
+                pTooltip="Remover cliente"
+                tooltipPosition="left"
+              >
+                <i class="fa-solid fa-trash"></i>
+              </button>
+            </app-pessoa-input>
+          </div>
+        </ng-container>
+      </ng-container>
+
+      <div class="p-fluid p-formgrid grid pt-0">
+        <app-dropdown-input
+          formControlName="prioridade"
+          label="Prioridade"
+          [options]="prioridades"
+          class="col-4"
+        ></app-dropdown-input>
+        <app-text-input
+          formControlName="assunto"
+          label="Assunto"
+          placeholder="Digite um título para o seu atendimento"
+          class="col-12"
+        ></app-text-input>
+        <app-processo-caso-input
+          formControlName="caso"
+          label="Processo ou Caso"
+          placeholder="Encontre o processo ou caso"
+          class="col-12"
+        ></app-processo-caso-input>
+        <app-textarea-input
+          formControlName="anotacao"
+          label="1º Registro do atendimento"
+          placeholder="Insira as anotações referentes ao atendimento"
+          rows="5"
+          class="col-12"
+        ></app-textarea-input>
+        <app-checkbox-input
+          formControlName="privado"
+          label="Anotação Privada"
+          [horizontalLabel]="true"
+          class="col-4"
+        ></app-checkbox-input>
+      </div>
+    </div>
+  </div>
+</div>

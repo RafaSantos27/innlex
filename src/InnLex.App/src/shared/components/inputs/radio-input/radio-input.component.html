@@ -1,0 +1,22 @@
+<div class="field">
+  <label *ngIf="(label() ?? '') != ''">{{ label() }}</label>
+  <div class="flex align-items-center">
+    <ng-container *ngFor="let option of options(); let first = first"
+      ><p-radioButton
+        [(ngModel)]="value"
+        (focus)="onTouched && onTouched()"
+        (input)="onChange && onChange(value)"
+        [value]="option.value"
+        [ngClass]="!first ? 'ml-3' : ''"
+        [disabled]="disabled"
+      ></p-radioButton>
+      <label class="ml-2">{{ option.label }}</label></ng-container
+    >
+  </div>
+  <small
+    *ngIf="ngControl?.invalid && (ngControl?.dirty || ngControl?.touched)"
+    class="p-error block"
+  >
+    {{ errors }}
+  </small>
+</div>

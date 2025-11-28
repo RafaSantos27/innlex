@@ -1,0 +1,194 @@
+<div class="grid">
+  <div class="col-12">
+    <div class="card flex justify-content-between align-items-center p-3">
+      <div class="flex align-items-center">
+        <p-button
+          icon="fa-solid fa-chevron-left"
+          styleClass="p-button-rounded p-button-secondary p-button-text mr-2"
+          pTooltip="Listagem"
+          (onClick)="lista()"
+        ></p-button>
+        <i class="fa-solid fa-comments text-xl mr-2"></i>
+        <h4 class="m-0">{{ actionName }} Atendimento</h4>
+      </div>
+      <div>
+        <button
+          pButton
+          pRipple
+          label="Encerrar"
+          icon="fa-solid fa-lock"
+          class="p-button-primary mr-2"
+          (click)="encerrar()"
+          *ngIf="atendimento?.status == 0"
+        ></button>
+        <button
+          pButton
+          pRipple
+          label="Reabrir"
+          icon="fa-solid fa-lock-open"
+          class="p-button-primary mr-2"
+          (click)="reabrir()"
+          *ngIf="atendimento?.status != 0"
+        ></button>
+        <button
+          pButton
+          pRipple
+          label="Editar"
+          icon="fa-solid fa-edit"
+          class="p-button-primary mr-2"
+          (click)="editar()"
+          *ngIf="atendimento?.status == 0"
+        ></button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="grid">
+  <div class="col-12">
+    <div class="card p-fluid">
+      <div class="p-fluid p-formgrid grid">
+        <div class="field col-12 md:col-12">
+          <div class="flex align-items-center">
+            <h4>{{ atendimento?.assunto }}</h4>
+            <p-tag
+              [severity]="
+                atendimento?.prioridade == 0
+                  ? 'success'
+                  : atendimento?.prioridade == 1
+                  ? 'warning'
+                  : 'danger'
+              "
+              [value]="
+                atendimento?.prioridade == 0
+                  ? 'Baixa'
+                  : atendimento?.prioridade == 1
+                  ? 'Média'
+                  : 'Alta'
+              "
+              class="mr-2 hand"
+              pTooltip="Prioridade"
+              tooltipPosition="top"
+            ></p-tag>
+            <p-tag
+              [severity]="atendimento?.status == 0 ? 'info' : 'warning'"
+              [value]="atendimento?.status == 0 ? 'Em Andamento' : 'Encerrado'"
+              class="mr-2 hand"
+              pTooltip="Situação"
+              tooltipPosition="top"
+            ></p-tag>
+            
+          </div>
+          <p>
+            Início:
+            {{ atendimento?.dataInicio | date : "dd/MM/yyyy - HH:mm" }}
+          </p>
+          <p *ngFor="let cliente of atendimento?.atendimentoClientes">
+            <i class="fa-solid fa-user"></i> {{ cliente.razaoSocial }}
+          </p>
+          <p>Responsável: {{ atendimento?.responsavel }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-12">
+    <div class="card p-fluid">
+      <div class="flex flex-column h-full">
+        <div class="overflow-y-auto" style="max-height: 53vh" #chatWindow>
+          <div *ngFor="let anotacao of anotacoes; let i = index">
+            <div class="grid grid-nogutter mb-4">
+              <div class="col mt-3">
+                <p class="text-700">
+                  {{ anotacao.data | date : "dd/MM/yyyy - hh:mm:ss" }} -
+                  <span class="font-semibold">{{ anotacao.responsavel }}</span>
+                  <i
+                    *ngIf="anotacao.privado"
+                    class="fa-solid fa-eye-slash ml-2"
+                    pTooltip="Anotação Privada"
+                    tooltipPosition="right"
+                  ></i>
+                  <i
+                    *ngIf="atendimento?.status == 0"
+                    class="fa-solid fa-edit hand ml-2"
+                    pTooltip="Editar"
+                    tooltipPosition="right"
+                    (click)="editarAnotacao(i)"
+                  ></i>
+                </p>
+                <p
+                  class="text-700 inline-block font-medium border-1 surface-border p-3 keep-breaks border-round"
+                  *ngIf="indiceEdicao != i"
+                >
+                  {{ anotacao.descricao }}
+                </p>
+                <div *ngIf="indiceEdicao == i">
+                  <textarea
+                    pInputTextarea
+                    [(ngModel)]="anotacaoEdicao"
+                    rows="2"
+                  >
+                  </textarea>
+                  <div class="flex align-items-center justify-content-end">
+                    <app-checkbox-input
+                      [(ngModel)]="privadoEdicao"
+                      label="Anotação Privada"
+                      [horizontalLabel]="true"
+                      fieldClass="m-0"
+                      class="mr-4"
+                    ></app-checkbox-input>
+                    <i
+                      class="fa-solid fa-xmark hand text-xl mr-2"
+                      pTooltip="Cancelar"
+                      tooltipPosition="left"
+                      (click)="cancelarEdicao()"
+                    ></i>
+                    <i
+                      class="fa-solid fa-check hand text-xl mr-5"
+                      pTooltip="Salvar"
+                      tooltipPosition="left"
+                      (click)="salvarEdicao()"
+                    ></i>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div
+          *ngIf="atendimento?.status == 0"
+          class="pt-4 flex flex-column sm:flex-row align-items-center mt-auto border-top-1 surface-border gap-3"
+        >
+          <textarea
+            id="message"
+            pInputTextarea
+            [(ngModel)]="anotacao"
+            rows="3"
+            placeholder="Insira uma anotação referente ao atendimento"
+          >
+          </textarea>
+          <div
+            class="flex flex-column justify-content-center w-full sm:w-auto gap-3"
+          >
+            <app-checkbox-input
+              [(ngModel)]="privado"
+              label="Anotação Privada"
+              [horizontalLabel]="true"
+              class="flex"
+            ></app-checkbox-input>
+            <button
+              pButton
+              pRipple
+              label="Enviar"
+              (click)="enviar()"
+              icon="pi pi-send"
+              class="flex w-full sm:w-auto"
+            ></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<p-confirmDialog></p-confirmDialog>

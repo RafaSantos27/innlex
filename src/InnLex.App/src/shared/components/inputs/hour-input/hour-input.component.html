@@ -1,0 +1,24 @@
+<div class="field">
+  <label *ngIf="showLabel()">{{ label() }}</label>
+  <label *ngIf="!showLabel()">&nbsp;</label>
+  <p-calendar
+    [(ngModel)]="value"
+    (onFocus)="onTouched && onTouched()"
+    (input)="onChange && onChange(value)"
+    [placeholder]="placeholder() ?? ''"
+    [disabled]="disabled"
+    [timeOnly]="true"
+    hourFormat="24"
+    [showTime]="true"
+    (keydown)="applyTimeMask($event)"
+    (ngModelChange)="onDateSelect($event)"
+    (onBlur)="onBlur($event.target)"
+    appendTo="body"
+  ></p-calendar>
+  <small
+    *ngIf="ngControl?.invalid && (ngControl?.dirty || ngControl?.touched)"
+    class="p-error block"
+  >
+    {{ errors }}
+  </small>
+</div>

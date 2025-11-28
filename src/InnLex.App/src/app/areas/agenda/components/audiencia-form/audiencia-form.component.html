@@ -1,0 +1,106 @@
+<div class="dialog-body">
+  <div class="dialog-content">
+    <div class="col-12 mb-2" [formGroup]="form!">
+      <div class="p-fluid p-formgrid grid">
+        <app-text-input
+          formControlName="titulo"
+          label="Título"
+          placeholder="Título da audiência"
+          class="col-12"
+        ></app-text-input>
+        <app-date-input
+          formControlName="data"
+          label="Data"
+          class="col-8"
+          (onDateSelected)="dataSelecionada($event)"
+        ></app-date-input>
+        <app-hour-input
+          formControlName="horaInicio"
+          label="Hora Início"
+          class="col-2"
+          [showLabel]="false"
+        ></app-hour-input>
+        <app-hour-input
+          formControlName="horaFim"
+          label="Hora Fim"
+          class="col-2"
+          [showLabel]="false"
+        ></app-hour-input>
+      </div>
+      <div class="p-fluid p-formgrid grid pt-3">
+        <app-integer-input
+          formControlName="alerta"
+          label="Alerta"
+          class="col-2"
+        >
+        </app-integer-input>
+        <app-dropdown-input
+          formControlName="tipoAlerta"
+          label="&nbsp;"
+          [options]="tiposAlerta"
+          class="col-4"
+        ></app-dropdown-input>
+        <app-dropdown-input
+          formControlName="responsavel"
+          label="Responsável"
+          [options]="responsaveis"
+          optionValue="id"
+          optionLabel="nome"
+          class="col-6"
+        ></app-dropdown-input>
+      </div>
+      <div class="p-fluid p-formgrid grid pt-3">
+        <app-text-input
+          formControlName="forum"
+          label="Fórum"
+          class="col-3"
+        ></app-text-input>
+        <app-text-input
+          formControlName="sala"
+          label="Sala"
+          class="col-2"
+        ></app-text-input>
+        <app-text-input
+          formControlName="enderecoLocal"
+          label="Endereço ou Local"
+          class="col-7"
+        ></app-text-input>
+        <app-dropdown-input
+          formControlName="modalidade"
+          label="Modalide"
+          [options]="modalidades"
+          class="col-4"
+        ></app-dropdown-input>
+        <app-processo-caso-input
+          formControlName="caso"
+          label="Processo ou Caso"
+          placeholder="Encontre o processo ou caso"
+          class="col-8"
+        ></app-processo-caso-input>
+        <app-textarea-input
+          formControlName="observacao"
+          label="Observação"
+          placeholder="Observações do prazo"
+          [rows]="3"
+          class="col-12"
+        ></app-textarea-input>
+      </div>
+    </div>
+  </div>
+  <div class="p-dialog-footer dialog-footer">
+    <p-button
+      type="button"
+      label="Salvar"
+      icon="fa-solid fa-save"
+      styleClass="p-button-secondary"
+      (click)="onSubmit()"
+    />
+    <p-button
+      type="button"
+      label="Fechar"
+      icon="fa-solid fa-close"
+      styleClass="p-button-secondary"
+      (click)="fechar()"
+    />
+  </div>
+</div>

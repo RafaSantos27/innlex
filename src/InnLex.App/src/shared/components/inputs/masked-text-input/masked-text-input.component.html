@@ -1,0 +1,20 @@
+<div class="field">
+  <label *ngIf="(label() ?? '') != ''">{{ label() }}</label>
+  <input
+    pInputText
+    [(ngModel)]="value"
+    (focus)="onTouched && onTouched()"
+    (focusout)="handleFocusout()"
+    (input)="onChange && onChange(value)"
+    [mask]="mask()"
+    [placeholder]="placeholder() ?? ''"
+    [disabled]="disabled"
+    type="text"
+  />
+  <small
+    *ngIf="ngControl?.invalid && (ngControl?.dirty || ngControl?.touched)"
+    class="p-error block"
+  >
+    {{ errors }}
+  </small>
+</div>

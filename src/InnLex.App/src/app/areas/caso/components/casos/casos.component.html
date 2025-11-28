@@ -1,0 +1,27 @@
+<div class="grid">
+  <div class="col-12">
+    <div class="card flex justify-content-between align-items-center p-3">
+      <h4 class="mb-0">
+        <i class="fa-solid fa-gavel"></i>
+        Casos e Processos
+      </h4>
+      <div>
+        <button
+          pButton
+          pRipple
+          label="Novo"
+          icon="fa-solid fa-plus"
+          class="p-button-success mr-2"
+          (click)="menu.toggle($event)"
+        ></button>
+        <p-menu #menu [model]="acoesCriar" [popup]="true" />
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="grid">
+  <div class="col-12">
+    <app-casos-tabela></app-casos-tabela>
+  </div>
+</div>

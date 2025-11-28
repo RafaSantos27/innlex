@@ -1,0 +1,83 @@
+<div class="dialog-body">
+  <div class="dialog-content">
+    <div class="col-12 mb-2">
+      <div class="flex flex-column min-w-max pb-4">
+        <div class="grid">
+          <span class="font-semibold col-12 md:col-3 xl:col-3">Descrição:</span>
+          <span class="col-12 md:col-9 xl:col-9">{{ tarefa?.descricao }}</span>
+        </div>
+        <div class="grid">
+          <span class="font-semibold col-12 md:col-3 xl:col-3">Data:</span>
+          <span class="col-12 md:col-9 xl:col-9">{{
+            tarefa?.data | date : "dd/MM/yyyy"
+          }}</span>
+        </div>
+        <div class="grid">
+          <span class="font-semibold col-12 md:col-3 xl:col-3"
+            >Responsável:</span
+          >
+          <span class="col-12 md:col-9 xl:col-9">{{
+            tarefa?.responsavel
+          }}</span>
+        </div>
+        <div class="grid">
+          <span class="font-semibold col-12 md:col-3 xl:col-3"
+            >Prioridade:</span
+          >
+          <span class="col-12 md:col-9 xl:col-9">{{
+            tarefa?.prioridadeDescricao
+          }}</span>
+        </div>
+        <div class="grid" *ngIf="tarefa?.atendimento">
+          <span class="font-semibold col-12 md:col-3 xl:col-3"
+            >Atendimento:</span
+          >
+          <span class="col-12 md:col-9 xl:col-9"
+            ><a
+              [routerLink]="[
+                '/atendimentos/visualizar/',
+                tarefa?.atendimento?.id
+              ]"
+              routerLinkActive="router-link-active"
+              class="link"
+              >{{ tarefa?.atendimento?.assunto }}</a
+            ></span
+          >
+        </div>
+        <div class="grid" *ngIf="tarefa?.caso">
+          <span class="font-semibold col-12 md:col-3 xl:col-3"
+            >{{ tarefa?.caso?.processo ? "Processo" : "Caso" }}:</span
+          >
+          <span class="col-12 md:col-9 xl:col-9"
+            ><a
+              [routerLink]="[
+                '/casos-processos/visualizar/' +
+                  (tarefa?.caso?.processo ? 'processo' : 'caso'),
+                tarefa?.caso?.id
+              ]"
+              routerLinkActive="router-link-active"
+              class="link"
+              >{{ tarefa?.caso?.titulo }}</a
+            ></span
+          >
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="p-dialog-footer dialog-footer">
+    <p-button
+      type="button"
+      label="Editar"
+      icon="fa-solid fa-edit"
+      styleClass="p-button-secondary"
+      (click)="editar()"
+    />
+    <p-button
+      type="button"
+      label="Fechar"
+      icon="fa-solid fa-close"
+      styleClass="p-button-secondary"
+      (click)="fechar()"
+    />
+  </div>
+</div>

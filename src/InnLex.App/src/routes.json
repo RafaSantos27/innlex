@@ -1,0 +1,9 @@
+{
+  "routes": [
+    {
+      "route": "/{*restOfPath}",
+      "serve": "/index.html",
+      "statusCode": 200
+    }
+  ]
+}

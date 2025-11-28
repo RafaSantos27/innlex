@@ -1,0 +1,132 @@
+<div class="grid">
+  <div class="col-12">
+    <div class="card flex justify-content-between align-items-center p-3">
+      <div class="flex align-items-center">
+        <i class="fa-solid fa-cog text-xl mr-2"></i>
+        <h4 class="m-0">Configurações</h4>
+      </div>
+      <button
+        pButton
+        pRipple
+        label="Salvar"
+        icon="fa-solid fa-floppy-disk"
+        class="p-button-primary mr-2"
+        (click)="onSubmit()"
+      ></button>
+    </div>
+  </div>
+</div>
+
+<div class="grid" [formGroup]="form!">
+  <div class="col-6">
+    <div class="card p-fluid">
+      <div class="p-fluid p-formgrid grid pt-4">
+        <app-text-input
+          formControlName="nomeEmpresa"
+          label="Nome da Empresa"
+          placeholder="Digite o nome da empresa"
+          class="col-12"
+        ></app-text-input>
+        <app-text-input
+          formControlName="razaoSocial"
+          label="Razão Social"
+          placeholder="Digite a razão social da empresa"
+          class="col-12"
+        ></app-text-input>
+        <app-masked-text-input
+          formControlName="cnpj"
+          label="CNPJ"
+          mask="00.000.000/0000-00"
+          placeholder="Digite o CNPJ da empresa"
+          class="col-12"
+        >
+        </app-masked-text-input>
+        <app-text-input
+          formControlName="endereco"
+          label="Endereço"
+          placeholder="Digite o endereço"
+          class="col-12"
+        ></app-text-input>
+        <app-masked-text-input
+          formControlName="telefone"
+          label="Telefone"
+          mask="(00) 0000-0000||(00) 00000-0000"
+          placeholder="Digite o telefone"
+          class="col-6"
+        >
+        </app-masked-text-input>
+        <app-text-input
+          formControlName="email"
+          label="E-mail"
+          placeholder="Digite o e-mail"
+          class="col-6"
+        ></app-text-input>
+        <app-text-input
+          formControlName="site"
+          label="Site"
+          placeholder="Digite o site"
+          class="col-6"
+        ></app-text-input>
+        <app-masked-text-input
+          formControlName="whatsapp"
+          label="Whatsapp"
+          mask="(00) 0000-0000||(00) 00000-0000"
+          placeholder="Digite o Whatsapp"
+          class="col-6"
+        >
+        </app-masked-text-input>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-6">
+    <div class="card p-fluid">
+      <div class="p-fluid p-formgrid grid pt-4">
+        <app-text-input
+          formControlName="smtpServidor"
+          label="SMTP - Servidor"
+          placeholder="Digite servidor SMTP"
+          class="col-12"
+        ></app-text-input>
+        <app-text-input
+          formControlName="smtpUsuario"
+          label="SMTP - Usuário"
+          placeholder="Digite o usuário SMTP"
+          class="col-6"
+        ></app-text-input>
+        <app-password-input
+          formControlName="smtpSenha"
+          label="SMTP - Senha"
+          placeholder="Digite a senha SMTP"
+          class="col-6"
+        >
+        </app-password-input>
+        <app-integer-input
+          formControlName="smtpPorta"
+          label="SMTP - Porta"
+          placeholder="Digite a porta SMTP"
+          class="col-6"
+        ></app-integer-input>
+        <app-checkbox-input
+          formControlName="smtpSsl"
+          label="SMTP - SSL"
+          [horizontalLabel]="true"
+          class="col-6"
+        >
+        </app-checkbox-input>
+        <app-text-input
+          formControlName="fromNome"
+          label="Nome - Origem"
+          placeholder="Digite o nome de origem"
+          class="col-6"
+        ></app-text-input>
+        <app-text-input
+          formControlName="fromEmail"
+          label="E-mail - Origem"
+          placeholder="Digite o e-mail de origem"
+          class="col-6"
+        ></app-text-input>
+      </div>
+    </div>
+  </div>
+</div>

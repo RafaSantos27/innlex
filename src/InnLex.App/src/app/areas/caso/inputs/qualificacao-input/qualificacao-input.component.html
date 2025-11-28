@@ -1,0 +1,34 @@
+<div class="field">
+  <label *ngIf="(label() ?? '') != '' && !hideLabel()">{{ label() }}</label>
+  <div class="inputgroup">
+    <div class="autocomplete-input">
+      <p-autoComplete
+        field="nome"
+        [(ngModel)]="value"
+        (onFocus)="onTouched && onTouched()"
+        (completeMethod)="filtrarRegistro($event)"
+        (onSelect)="registroSelecionado($event.value)"
+        (ngModelChange)="digitaRegistro($event)"
+        [suggestions]="registrosFiltrados"
+        [placeholder]="placeholder() ?? ''"
+        [disabled]="disabled"
+        [showEmptyMessage]="false"
+        [ngClass]="disabled ? 'button-visible' : ''"
+      ></p-autoComplete>
+      <i
+        class="fa-solid fa-eraser overlay-button"
+        pTooltip="Limpar"
+        tooltipPosition="left"
+        *ngIf="disabled"
+        (click)="limpar()"
+      ></i>
+    </div>
+    <ng-content></ng-content>
+  </div>
+  <small
+    *ngIf="ngControl?.invalid && (ngControl?.dirty || ngControl?.touched)"
+    class="p-error block"
+  >
+    {{ errors }}
+  </small>
+</div>

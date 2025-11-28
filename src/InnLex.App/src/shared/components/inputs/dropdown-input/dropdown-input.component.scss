@@ -1,0 +1,12 @@
+:host {
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+:host(.ng-dirty.ng-invalid) ::ng-deep .p-dropdown {
+  border-color: #e24c4c;
+} 
+
+:host(.ng-touched.ng-invalid) ::ng-deep .p-dropdown {
+    border-color: #e24c4c;
+} 

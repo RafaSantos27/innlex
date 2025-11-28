@@ -1,0 +1,10 @@
+:host {
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+:host.ng-dirty.ng-invalid {
+  input {
+    border-color: #e24c4c;
+  }
+}

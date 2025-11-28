@@ -1,0 +1,21 @@
+<div class="field" [class]="fieldClass() != '' ? fieldClass() : ''">
+  <label *ngIf="!horizontalLabel() && (label() ?? '') != ''">{{
+    label()
+  }}</label>
+  <br *ngIf="!horizontalLabel()" />
+  <p-checkbox
+    [(ngModel)]="value"
+    [label]="horizontalLabel() ? label() : ''"
+    (onFocus)="onTouched && onTouched()"
+    (onChange)="onChange && onChange(value)"
+    [binary]="true"
+    [disabled]="disabled"
+    [class]="horizontalLabel() ? 'pt-0  ' : ''"
+  ></p-checkbox>
+  <small
+    *ngIf="ngControl?.invalid && (ngControl?.dirty || ngControl?.touched)"
+    class="p-error block"
+  >
+    {{ errors }}
+  </small>
+</div>

@@ -1,0 +1,12 @@
+- Definir projeto Api como Startup Project;
+- No Package Manager Console, selecionar o projeto Api como Default Project;
+- No console, navegar até o diretório raiz do projeto;
+
+* Para adicionar migração:
+	dotnet ef migrations add NomeDaMigracao --project InnLex.Data --startup-project InnLex.Api
+	
+* Para remover a última migração:
+	dotnet ef migrations remove -c InnLex.Data.ApplicationDbContext
+	
+* Para atualizar a base:
+	dotnet ef database update -c InnLex.Data.ApplicationDbContext

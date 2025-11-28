@@ -1,0 +1,101 @@
+<div class="flex flex-column mt-1 border-bottom-1 min-w-max pb-4">
+  <div class="flex justify-content-start align-items-center mb-2">
+    <span class="font-semibold label"
+      ><h4>{{ pessoa?.razaoSocial }}</h4></span
+    >
+  </div>
+  <div class="flex justify-content-start align-items-center mb-2">
+    <span class="font-semibold label"
+      >{{ pessoa?.tipoPessoa == 0 ? "Nome" : "Razão Social" }}:
+    </span>
+    <span>{{ pessoa?.razaoSocial }}</span>
+  </div>
+  <div class="flex justify-content-start align-items-center mb-2">
+    <span class="font-semibold label"
+      >{{ pessoa?.tipoPessoa == 0 ? "Apelido" : "Nome Fantasia" }}:
+    </span>
+    <span>{{ pessoa?.nomeFantasia }}</span>
+  </div>
+  <div class="flex justify-content-start align-items-center mb-2">
+    <span class="font-semibold label"
+      >{{ pessoa?.tipoPessoa == 0 ? "CPF" : "CNPJ" }}:
+    </span>
+    <span *ngIf="pessoa?.tipoPessoa == 0">{{
+      pessoa?.documentacao?.inscricaoFederal ?? "" | mask : "000.000.000-00"
+    }}</span>
+    <span *ngIf="pessoa?.tipoPessoa == 1">{{
+      pessoa?.documentacao?.inscricaoFederal ?? "" | mask : "00.000.000/0000-00"
+    }}</span>
+  </div>
+  <div
+    class="flex justify-content-start align-items-center mb-2"
+    *ngIf="pessoa?.tipoPessoa == 0"
+  >
+    <span class="font-semibold label">RG: </span>
+    <span>{{ pessoa?.documentacao?.rg }}</span>
+  </div>
+  <div
+    class="flex justify-content-start align-items-center mb-2"
+    *ngIf="pessoa?.tipoPessoa == 0 && pessoa?.complemento?.nascimento"
+  >
+    <span class="font-semibold label">Nascimento: </span>
+    <span>{{ pessoa?.complemento?.nascimento | date : "dd/MM/yyyy" }}</span>
+  </div>
+</div>
+<div
+  class="flex flex-column mt-5 border-bottom-1 min-w-max pb-4"
+  *ngIf="possuiContatos"
+>
+  <div
+    class="flex justify-content-start align-items-center mb-2"
+    *ngFor="let email of pessoa?.emails"
+  >
+    <span class="font-semibold label"
+      >Email {{ email.tipoEmailDescricao }}:
+    </span>
+    <span>{{ email.valor }}</span>
+  </div>
+  <div
+    class="flex justify-content-start align-items-center mb-2"
+    *ngFor="let telefone of pessoa?.telefones"
+  >
+    <span class="font-semibold label"
+      >{{ telefone.tipoTelefoneDescricao }}:
+    </span>
+    <span
+      >{{ telefone.numero
+      }}{{ telefone.operadora != "" ? " / " + telefone.operadora : "" }}</span
+    >
+  </div>
+  <div
+    class="flex justify-content-start align-items-center mb-2"
+    *ngFor="let site of pessoa?.sites"
+  >
+    <span class="font-semibold label">Site: </span>
+    <span>{{ site.valor }}</span>
+  </div>
+</div>
+
+<div class="flex w-full justify-content-center mt-5">
+  <p-button
+    type="button"
+    label="Visualizar"
+    icon="fa-solid fa-eye"
+    class="mr-5"
+    (click)="visualizar()"
+  />
+  <p-button
+    type="button"
+    label="Editar"
+    icon="fa-solid fa-edit"
+    class="mr-5"
+    (click)="editar()"
+  />
+  <p-button
+    type="button"
+    label="Fechar"
+    icon="fa-solid fa-close"
+    styleClass="p-button-secondary"
+    (click)="fechar()"
+  />
+</div>

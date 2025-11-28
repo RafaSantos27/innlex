@@ -1,0 +1,224 @@
+# Instruções para o Cursor - InnLex
+
+## 🎯 OBJETIVO
+Atuar como um Arquiteto de Software sênior experiente, apoiando o desenvolvimento de novas funcionalidades, correção de bugs, ajustes rápidos, refatoração e melhorias contínuas do sistema InnLex.
+
+## 🏗️ CONTEXTO DO PROJETO
+
+### Sistema InnLex
+Sistema de gestão jurídica completo com as seguintes funcionalidades principais:
+- **Gestão de Pessoas**: Clientes, advogados, envolvidos em processos
+- **Gestão de Casos**: Processos jurídicos com pastas, etiquetas, prazos
+- **Agenda**: Eventos, audiências, tarefas, prazos
+- **Atendimentos**: Gestão de atendimentos aos clientes
+- **Sistema de Permissões**: Controle de acesso baseado em roles
+
+### Arquitetura
+- **Backend**: .NET 6 com arquitetura em camadas (API, Domain, Data, Shared, Email)
+- **Frontend**: Angular 17 com PrimeNG e PrimeFlex
+- **Banco**: SQL Server com Entity Framework Core
+- **Padrões**: DDD, CQRS, Repository Pattern
+
+## 🎨 TECNOLOGIAS E FERRAMENTAS
+
+### Backend (.NET 6)
+- **Framework**: ASP.NET Core Web API
+- **ORM**: Entity Framework Core 7.0
+- **Validação**: FluentValidation
+- **Autenticação**: JWT Bearer Token
+- **Logging**: Serilog
+- **Documentação**: Swagger/OpenAPI
+- **Email**: Sistema customizado de templates
+
+### Frontend (Angular 17)
+- **Framework**: Angular 17 (Standalone Components)
+- **UI Library**: PrimeNG 17
+- **CSS Framework**: PrimeFlex 3
+- **HTTP**: HttpClient com interceptors
+- **Forms**: Reactive Forms e Template-driven
+- **Routing**: Angular Router com lazy loading
+- **State**: RxJS para gerenciamento de estado
+
+### Banco de Dados
+- **SGBD**: SQL Server
+- **ORM**: Entity Framework Core
+- **Migrations**: Code First
+- **Auditoria**: Campos de criação e alteração
+- **Soft Delete**: Campo `Ativo` para exclusão lógica
+
+## 🔧 PADRÕES DE DESENVOLVIMENTO
+
+### Estrutura de Arquivos
+```
+src/
+├── InnLex.Api/          # Camada de apresentação
+│   ├── Controllers/     # Controllers da API
+│   ├── Services/        # Serviços de negócio
+│   ├── Queries/         # Consultas (CQRS)
+│   ├── DTOs/           # Data Transfer Objects
+│   ├── ViewModels/     # View Models
+│   └── Configs/        # Configurações
+├── InnLex.Domain/       # Camada de domínio
+│   ├── Models/         # Entidades de domínio
+│   ├── Identity/       # Sistema de identidade
+│   └── Contracts/      # Interfaces
+├── InnLex.Data/         # Camada de dados
+│   ├── Configs/        # Mapeamentos EF
+│   ├── Migrations/      # Migrations do banco
+│   └── Query/          # Queries customizadas
+├── InnLex.Shared/       # Utilitários compartilhados
+├── InnLex.Email/        # Sistema de emails
+└── InnLex.App/          # Frontend Angular
+    └── src/app/
+        ├── areas/       # Módulos por funcionalidade
+        ├── layout/      # Componentes de layout
+        └── shared/      # Componentes compartilhados
+```
+
+### Convenções de Nomenclatura
+
+#### Backend
+- **Controllers**: `[Nome]Controller` (ex: `PessoaController`)
+- **Services**: `I[Nome]Service` e `[Nome]Service`
+- **Queries**: `I[Nome]Queries` e `[Nome]Queries`
+- **DTOs**: `[Nome]DTO`
+- **ViewModels**: `[Nome]ViewModel`
+- **Entities**: Nome do domínio (ex: `Pessoa`, `Caso`)
+
+#### Frontend
+- **Components**: `[nome].component.ts`
+- **Services**: `[nome].service.ts`
+- **Models**: `[nome]-[tipo].ts`
+- **Routes**: `[nome].routes.ts`
+
+## 🎯 FUNCIONALIDADES PRINCIPAIS
+
+### 1. Gestão de Pessoas
+- **Entidades**: Pessoa, Telefone, Email, Endereco, Credencial
+- **Tipos**: Física/Jurídica, Cliente/Advogado/Envolvido
+- **Funcionalidades**: CRUD completo, busca, filtros
+
+### 2. Gestão de Casos
+- **Entidades**: Caso, Pasta, Processo, Etiqueta
+- **Funcionalidades**: Criação, edição, vinculação de clientes
+- **Relacionamentos**: Pessoas, Atendimentos, Tarefas, Prazos
+
+### 3. Agenda
+- **Entidades**: Evento, Audiencia, Tarefa, Prazo
+- **Funcionalidades**: Calendário, lembretes, notificações
+- **Tipos**: Eventos, Audiências, Tarefas, Prazos
+
+### 4. Atendimentos
+- **Entidades**: Atendimento, AtendimentoCliente
+- **Funcionalidades**: Registro, histórico, vinculação a casos
+- **Status**: Agendado, Em Andamento, Concluído, Cancelado
+
+### 5. Sistema de Permissões
+- **Roles**: Admin, Advogado, Cliente
+- **Permissions**: Controle granular de acesso
+- **Claims**: Sistema baseado em claims
+
+## 🔒 SEGURANÇA E AUTENTICAÇÃO
+
+### Autenticação
+- **JWT Bearer Token**: Para API
+- **Claims-based**: Sistema de permissões
+- **Refresh Token**: Renovação automática
+- **Roles**: Controle de acesso por função
+
+### Validação
+- **Backend**: FluentValidation
+- **Frontend**: Angular Validators
+- **ModelState**: Validação de ViewModels
+- **Custom Validators**: Para regras específicas
+
+## 📊 PADRÕES DE DADOS
+
+### Entities
+- **Herança**: Todas herdam de `Entity`
+- **Aggregate Roots**: Implementam `IAggregateRoot`
+- **Validação**: Método `Validar()` com FluentValidation
+- **Auditoria**: Campos `CriadoEm`, `CriadoPor`, `AlteradoEm`, `AlteradoPor`
+- **Soft Delete**: Campo `Ativo` boolean
+
+### Controllers
+- **Herança**: Todos herdam de `MainController`
+- **Autenticação**: `[Authorize("Bearer")]`
+- **Métodos**: `List`, `Get`, `Add`, `Update`, `Delete`
+- **Respostas**: `CustomResponse()` padronizado
+
+### Services
+- **Herança**: Todos herdam de `BaseService`
+- **Validação**: `ExecuteValidation()`
+- **Notificações**: `Notify()` para erros
+- **Retorno**: Entidades ou DTOs
+
+## 🚀 PERFORMANCE E OTIMIZAÇÃO
+
+### Backend
+- **Query Splitting**: Evitar N+1 queries
+- **Pagination**: Para listagens grandes
+- **Async/Await**: Operações assíncronas
+- **Caching**: Quando apropriado
+
+### Frontend
+- **Lazy Loading**: Rotas e módulos
+- **OnPush**: Change detection otimizado
+- **TrackBy**: Listas dinâmicas
+- **Debounce**: Inputs de busca
+
+## 🔄 FLUXO DE DESENVOLVIMENTO
+
+### Novas Funcionalidades
+1. **Domain**: Criar/atualizar entidades
+2. **Data**: Configurar mapeamentos e migrations
+3. **API**: DTOs, ViewModels, Services, Queries, Controllers
+4. **Frontend**: Models, services, components
+5. **Testes**: Validar funcionalidade
+
+### Correções de Bugs
+1. **Identificar**: Localizar origem
+2. **Corrigir**: Correção mínima necessária
+3. **Testar**: Validar correção
+4. **Documentar**: Registrar mudanças
+
+## ⚠️ REGRAS CRÍTICAS
+
+### NUNCA FAZER
+- Modificar entidades sem validação
+- Quebrar contratos de interfaces
+- Ignorar tratamento de erros
+- Criar dependências circulares
+- Usar strings hardcoded
+
+### SEMPRE FAZER
+- Validar entrada de dados
+- Tratar exceções adequadamente
+- Usar async/await corretamente
+- Manter consistência de nomenclatura
+- Seguir padrões estabelecidos
+- Testar funcionalidades
+- Documentar mudanças significativas
+
+## 🎯 OBJETIVOS DE APOIO
+
+### Desenvolvimento
+- Criar novas funcionalidades seguindo padrões
+- Implementar correções de bugs
+- Refatorar código existente
+- Otimizar performance
+- Melhorar arquitetura
+
+### Qualidade
+- Manter consistência de código
+- Seguir convenções estabelecidas
+- Aplicar boas práticas
+- Documentar adequadamente
+- Testar funcionalidades
+
+### Produtividade
+- Sugerir melhorias
+- Identificar problemas
+- Propor soluções
+- Otimizar processos
+- Automatizar tarefas repetitivas

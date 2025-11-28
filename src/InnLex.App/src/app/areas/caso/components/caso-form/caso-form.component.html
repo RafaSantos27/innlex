@@ -1,0 +1,294 @@
+<div class="grid">
+  <div class="col-12">
+    <div class="card flex justify-content-between align-items-center p-3">
+      <div class="flex align-items-center">
+        <p-button
+          icon="fa-solid fa-chevron-left"
+          styleClass="p-button-rounded p-button-secondary p-button-text mr-2"
+          pTooltip="Listagem"
+          (onClick)="lista()"
+        ></p-button>
+        <i class="fa-solid fa-gavel text-xl mr-2"></i>
+        <h4 class="m-0">{{ actionName }} {{ typeName }}</h4>
+      </div>
+
+      <div class="flex align-items-center">
+        <button
+          pButton
+          pRipple
+          label="Salvar"
+          icon="fa-solid fa-floppy-disk"
+          class="p-button-primary mr-2"
+          (click)="validateAndSubmit()"
+        ></button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="grid" [formGroup]="form!">
+  <div class="col-12">
+    <div class="card p-fluid">
+      <div class="p-fluid p-formgrid grid mt-2">
+        <app-pasta-input
+          formControlName="pasta"
+          label="Pasta"
+          placeholder="Digite o nome da pasta"
+          class="col-12"
+        ></app-pasta-input>
+      </div>
+      <ng-container formArrayName="clientes">
+        <ng-container
+          *ngFor="
+            let cliente of form?.controls?.clientes?.controls;
+            let i = index;
+            let first = first;
+            let last = last
+          "
+        >
+          <div class="p-fluid p-formgrid grid pt-3" [formGroupName]="i">
+            <app-pessoa-input
+              formControlName="pessoa"
+              label="Clientes"
+              [hideLabel]="!first"
+              placeholder="Digite o nome do cliente"
+              [ngClass]="{
+                'col-11 md:col-12': !processo,
+                'col-8 md:col-8': processo
+              }"
+            >
+              <ng-container *ngIf="!processo">
+                <button
+                  type="button"
+                  pButton
+                  class="p-button-secondary"
+                  *ngIf="last"
+                  (click)="addCliente(form!, null)"
+                  pTooltip="Adicionar cliente"
+                  tooltipPosition="left"
+                >
+                  <i class="fa-solid fa-add"></i>
+                </button>
+                <button
+                  type="button"
+                  pButton
+                  class="p-button-secondary"
+                  *ngIf="(form?.controls?.clientes?.length ?? 0) > 1"
+                  (click)="form!.controls.clientes.removeAt(i)"
+                  pTooltip="Remover cliente"
+                  tooltipPosition="left"
+                >
+                  <i class="fa-solid fa-trash"></i>
+                </button>
+              </ng-container>
+            </app-pessoa-input>
+            <app-qualificacao-input
+              *ngIf="processo"
+              formControlName="qualificacao"
+              label="Qualificação"
+              [hideLabel]="!first"
+              placeholder="Qualificação"
+              class="col-4 md:col-4"
+            >
+              <button
+                type="button"
+                pButton
+                class="p-button-secondary"
+                *ngIf="last"
+                (click)="addCliente(form!, null)"
+                pTooltip="Adicionar cliente"
+                tooltipPosition="left"
+              >
+                <i class="fa-solid fa-add"></i>
+              </button>
+              <button
+                type="button"
+                pButton
+                class="p-button-secondary"
+                *ngIf="(form?.controls?.clientes?.length ?? 0) > 1"
+                (click)="form!.controls.clientes.removeAt(i)"
+                pTooltip="Remover cliente"
+                tooltipPosition="left"
+              >
+                <i class="fa-solid fa-trash"></i>
+              </button>
+            </app-qualificacao-input>
+          </div>
+        </ng-container>
+      </ng-container>
+      <ng-container formArrayName="envolvidos">
+        <ng-container
+          *ngFor="
+            let envolvido of form?.controls?.envolvidos?.controls;
+            let i = index;
+            let first = first;
+            let last = last
+          "
+        >
+          <div class="p-fluid p-formgrid grid pt-2" [formGroupName]="i">
+            <app-pessoa-input
+              formControlName="pessoa"
+              label="Outros Envolvidos"
+              [hideLabel]="!first"
+              placeholder="Digite o nome do envolvido"
+              class="col-8 md:col-8"
+            >
+            </app-pessoa-input>
+            <app-qualificacao-input
+              formControlName="qualificacao"
+              label="Qualificação"
+              [hideLabel]="!first"
+              placeholder="Qualificação"
+              class="col-4 md:col-4"
+            >
+              <button
+                type="button"
+                pButton
+                class="p-button-secondary"
+                *ngIf="last"
+                (click)="addEnvolvido(form!, null)"
+                pTooltip="Adicionar envolvido"
+                tooltipPosition="left"
+              >
+                <i class="fa-solid fa-add"></i>
+              </button>
+              <button
+                type="button"
+                pButton
+                class="p-button-secondary"
+                *ngIf="(form?.controls?.envolvidos?.length ?? 0) > 1"
+                (click)="form!.controls.envolvidos.removeAt(i)"
+                pTooltip="Remover envolvido"
+                tooltipPosition="left"
+              >
+                <i class="fa-solid fa-trash"></i>
+              </button>
+            </app-qualificacao-input>
+          </div>
+        </ng-container>
+      </ng-container>
+
+      <div class="p-fluid p-formgrid grid pt-2">
+        <app-text-input
+          formControlName="titulo"
+          label="Título"
+          [placeholder]="
+            'Digite o título do ' + (!processo ? 'caso' : 'processo')
+          "
+          class="col-12"
+        ></app-text-input>
+        <ng-container *ngIf="processo">
+          <app-dropdown-input
+            formControlName="tipoInstancia"
+            label="Instância"
+            [options]="instancias"
+            class="col-3"
+          >
+          </app-dropdown-input>
+          <app-text-input
+            formControlName="numero"
+            label="Número"
+            placeholder="Digite o número do processo"
+            class="col-9"
+          ></app-text-input>
+          <app-integer-input
+            formControlName="juizo"
+            label="Juízo"
+            placeholder="Nº"
+            class="col-4"
+          ></app-integer-input>
+          <app-vara-input
+            formControlName="vara"
+            label="Vara"
+            placeholder="Vara"
+            class="col-4"
+          >
+          </app-vara-input>
+          <app-foro-input
+            formControlName="foro"
+            label="Foro"
+            placeholder="Foro"
+            class="col-4"
+          ></app-foro-input>
+          <app-acao-input
+            formControlName="acao"
+            label="Ação"
+            placeholder="Ação"
+            class="col-12"
+          ></app-acao-input>
+          <app-text-input
+            formControlName="link"
+            label="Link do Tribunal"
+            placeholder="Digite o link do tribunal"
+            class="col-12"
+          ></app-text-input>
+        </ng-container>
+        <app-textarea-input
+          formControlName="descricao"
+          [label]="!processo ? 'Descrição' : 'Objeto'"
+          rows="3"
+          [placeholder]="'Digite ' + (!processo ? 'a descrição' : 'o objeto')"
+          class="col-12"
+        >
+        </app-textarea-input>
+        <ng-container *ngIf="processo">
+          <app-moeda-input
+            formControlName="valorCausa"
+            label="Valor da Causa"
+            placeholder="Digite o valor"
+            class="col-4"
+          >
+          </app-moeda-input>
+          <app-moeda-input
+            formControlName="valorCondenacao"
+            label="Valor da Condenação"
+            placeholder="Digite o valor"
+            class="col-4"
+          >
+          </app-moeda-input>
+          <app-date-input
+            formControlName="dataDistribuicao"
+            label="Distribuído Em"
+            class="col-4"
+          >
+          </app-date-input>
+        </ng-container>
+        <app-textarea-input
+          formControlName="observacao"
+          label="Observações"
+          placeholder="Digite as observações"
+          rows="3"
+          class="col-12"
+        >
+        </app-textarea-input>
+        <app-dropdown-input
+          formControlName="responsavel"
+          label="Responsável"
+          [options]="responsaveis"
+          optionValue="id"
+          optionLabel="nome"
+          class="col-12"
+        ></app-dropdown-input>
+        <app-radio-input
+          formControlName="tipoAcesso"
+          label="Acesso"
+          [options]="[
+            {
+              label: 'Público',
+              value: tipoAcessoEnum.Publico
+            },
+            {
+              label: 'Privado',
+              value: tipoAcessoEnum.Privado
+            },
+            {
+              label: 'Envolvidos',
+              value: tipoAcessoEnum.Equipe
+            }
+          ]"
+          class="col-12"
+        ></app-radio-input>
+      </div>
+    </div>
+  </div>
+</div>

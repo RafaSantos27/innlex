@@ -1,0 +1,18 @@
+<div class="field">
+  <label *ngIf="(label() ?? '') != ''">{{ label() }}</label>
+  <p-inputNumber
+    [(ngModel)]="value"
+    (onFocus)="onTouched && onTouched()"
+    (onInput)="onChange && onChange(value)"
+    [placeholder]="placeholder() ?? ''"
+    [disabled]="disabled"
+    locale="pt-BR"
+  >
+  </p-inputNumber>
+  <small
+    *ngIf="ngControl?.invalid && (ngControl?.dirty || ngControl?.touched)"
+    class="p-error block"
+  >
+    {{ errors }}
+  </small>
+</div>

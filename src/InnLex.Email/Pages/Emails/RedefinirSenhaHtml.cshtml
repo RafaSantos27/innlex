@@ -1,0 +1,14 @@
+﻿@using InnLex.Emails.ViewModels
+@model EmailRedefinirSenhaViewModel
+
+@{
+    Layout = "_EmailLayoutHtml";
+    ViewContext.ViewData["EmailTitle"] = Model.Assunto;
+}
+
+<p>
+    Utilize o botão abaixo para realizar a redefinição da sua senha.
+</p>
+
+
+@await Html.PartialAsync("_EmailButton", new EmailButtonViewModel("REDEFINIR", Model.ButtonLink))

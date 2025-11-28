@@ -1,0 +1,42 @@
+<app-loader />
+
+<div
+  class="surface-ground flex align-items-center justify-content-center min-h-screen min-w-screen overflow-hidden background"
+  [class]="
+    layoutService.config.colorScheme === 'light' ? 'bg-dark' : 'bg-light'
+  "
+>
+  <div class="flex flex-column align-items-center justify-content-center">
+    <img
+      src="assets/{{
+        layoutService.config.colorScheme === 'light' ? 'logo' : 'logo-light'
+      }}.svg"
+      alt="InnLex"
+      class="mb-5 w-12rem flex-shrink-0"
+    />
+    <div
+      style="
+        border-radius: 20px;
+        padding: 0.3rem;
+        background: linear-gradient(
+          180deg,
+          var(--primary-color) 10%,
+          rgba(33, 150, 243, 0) 30%
+        );
+      "
+    >
+      <div
+        class="w-full surface-card py-8 px-5 sm:px-8"
+        style="border-radius: 20px"
+      >
+        <router-outlet></router-outlet>
+      </div>
+    </div>
+  </div>
+</div>
+<app-configuration [buttonVisible]="true" [minimal]="true"></app-configuration>
+
+<p-toast></p-toast>
+<p-toast position="top-left" key="tl"></p-toast>
+<p-toast position="top-center" key="tc"></p-toast>
+<p-toast position="bottom-center" key="bc"></p-toast>

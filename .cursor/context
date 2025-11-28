@@ -1,0 +1,256 @@
+# Contexto do Projeto InnLex
+
+## 📋 VISÃO GERAL
+O InnLex é um sistema completo de gestão jurídica desenvolvido com arquitetura moderna, seguindo princípios de DDD (Domain-Driven Design) e CQRS. O sistema permite o gerenciamento de pessoas, casos jurídicos, agenda, atendimentos e controle de permissões.
+
+## 🏗️ ARQUITETURA TÉCNICA
+
+### Stack Tecnológica
+- **Backend**: .NET 6, ASP.NET Core Web API, Entity Framework Core 7.0
+- **Frontend**: Angular 17, PrimeNG 17, PrimeFlex 3
+- **Banco**: SQL Server
+- **Autenticação**: JWT Bearer Token
+- **Validação**: FluentValidation
+- **Logging**: Serilog
+- **Email**: Sistema customizado de templates
+
+### Estrutura de Camadas
+```
+InnLex.Api/          # Camada de apresentação (Controllers, Services, DTOs)
+InnLex.Domain/       # Camada de domínio (Entities, Value Objects, Interfaces)
+InnLex.Data/         # Camada de dados (DbContext, Mappings, Migrations)
+InnLex.Shared/       # Utilitários compartilhados (Extensions, Helpers)
+InnLex.Email/        # Sistema de emails (Templates, Renderização)
+InnLex.App/          # Frontend Angular
+```
+
+## 🎯 DOMÍNIO DE NEGÓCIO
+
+### Entidades Principais
+
+#### Pessoa (Aggregate Root)
+- **Propósito**: Representa pessoas físicas ou jurídicas
+- **Tipos**: Cliente, Advogado, Envolvido
+- **Relacionamentos**: Telefones, Emails, Endereços, Credenciais, Casos
+- **Validações**: Nome obrigatório, documentos válidos, contatos
+
+#### Caso (Aggregate Root)
+- **Propósito**: Representa processos jurídicos
+- **Componentes**: Pasta, Processo, Etiquetas, Clientes, Envolvidos
+- **Relacionamentos**: Pessoas, Atendimentos, Tarefas, Prazos, Eventos
+- **Validações**: Título obrigatório, responsável válido
+
+#### Atendimento (Aggregate Root)
+- **Propósito**: Representa atendimentos aos clientes
+- **Componentes**: Assunto, Responsável, Caso, Data, Status, Prioridade
+- **Relacionamentos**: Clientes, Etiquetas, Tarefas, Anotações
+- **Validações**: Assunto obrigatório, data válida, status correto
+
+#### Agenda
+- **Eventos**: Reuniões, compromissos
+- **Audiências**: Audiências judiciais
+- **Tarefas**: Atividades a realizar
+- **Prazos**: Prazos processuais
+
+### Enums e Tipos
+- **TipoPessoa**: Fisica, Juridica
+- **TipoPerfil**: Cliente, Advogado, Envolvido
+- **SituacaoAtendimento**: Agendado, EmAndamento, Concluido, Cancelado
+- **Prioridade**: Baixa, Media, Alta, Urgente
+- **TipoAcesso**: Publico, Privado, Restrito
+
+## 🔧 PADRÕES DE DESENVOLVIMENTO
+
+### Backend (.NET 6)
+
+#### Controllers
+```csharp
+[Authorize("Bearer")]
+[ApiController]
+[Route("api/[controller]")]
+public class PessoaController : MainController
+{
+    // Métodos: List, Get, Add, Update, Delete
+    // Validação: ModelState.IsValid
+    // Resposta: CustomResponse()
+}
+```
+
+#### Services
+```csharp
+public class PessoaService : BaseService, IPessoaService
+{
+    // Herança de BaseService
+    // Validação: ExecuteValidation()
+    // Notificações: Notify()
+    // Retorno: Entidades ou DTOs
+}
+```
+
+#### Entities
+```csharp
+public class Pessoa : Entity, IAggregateRoot
+{
+    // Propriedades privadas
+    // Collections como IReadOnlyCollection
+    // Métodos de negócio
+    // Validação: Validar() method
+}
+```
+
+### Frontend (Angular 17)
+
+#### Components
+```typescript
+@Component({
+  selector: 'app-pessoa-form',
+  standalone: true,
+  templateUrl: './pessoa-form.component.html',
+  styleUrl: './pessoa-form.component.scss'
+})
+export class PessoaFormComponent {
+  // Reactive Forms ou Template-driven
+  // Services para comunicação com API
+  // Models TypeScript para tipagem
+}
+```
+
+#### Services
+```typescript
+@Injectable({
+  providedIn: 'root'
+})
+export class PessoaService {
+  // HttpClient para comunicação com API
+  // RxJS para programação reativa
+  // Error handling adequado
+}
+```
+
+## 🔒 SISTEMA DE PERMISSÕES
+
+### Roles
+- **Admin**: Acesso total ao sistema
+- **Advogado**: Acesso a casos e clientes
+- **Cliente**: Acesso limitado aos próprios dados
+
+### Permissions
+- **Casos**: Criar, Editar, Visualizar, Excluir
+- **Pessoas**: Criar, Editar, Visualizar, Excluir
+- **Atendimentos**: Criar, Editar, Visualizar, Excluir
+- **Agenda**: Criar, Editar, Visualizar, Excluir
+
+### Implementação
+- **Claims-based**: Sistema baseado em claims
+- **Authorization**: Attributes nos controllers
+- **Frontend**: Guards para proteção de rotas
+
+## 📊 PADRÕES DE DADOS
+
+### Auditoria
+- **CriadoEm**: Data de criação
+- **CriadoPor**: Usuário que criou
+- **AlteradoEm**: Data da última alteração
+- **AlteradoPor**: Usuário que alterou
+
+### Soft Delete
+- **Campo Ativo**: Boolean para exclusão lógica
+- **Método AlterarStatus()**: Para ativar/desativar
+- **Filtros**: Sempre considerar status ativo
+
+### Relacionamentos
+- **One-to-Many**: Pessoa -> Telefones, Emails, Endereços
+- **Many-to-Many**: Caso -> Clientes, Envolvidos
+- **One-to-One**: Pessoa -> Complemento, Documentação
+
+## 🚀 FUNCIONALIDADES PRINCIPAIS
+
+### 1. Gestão de Pessoas
+- **CRUD**: Criar, editar, visualizar, excluir pessoas
+- **Tipos**: Física/Jurídica com validações específicas
+- **Contatos**: Telefones, emails, endereços múltiplos
+- **Documentos**: CPF, CNPJ, RG, etc.
+- **Busca**: Filtros avançados, autocomplete
+
+### 2. Gestão de Casos
+- **Criação**: Título, descrição, responsável, pasta
+- **Clientes**: Vinculação de múltiplos clientes
+- **Envolvidos**: Outras partes do processo
+- **Etiquetas**: Categorização e organização
+- **Processo**: Dados do processo judicial
+
+### 3. Agenda
+- **Eventos**: Reuniões, compromissos
+- **Audiências**: Audiências judiciais com dados específicos
+- **Tarefas**: Atividades a realizar
+- **Prazos**: Prazos processuais com alertas
+- **Calendário**: Visualização em calendário
+
+### 4. Atendimentos
+- **Registro**: Assunto, responsável, caso, data
+- **Status**: Agendado, Em Andamento, Concluído, Cancelado
+- **Prioridade**: Baixa, Média, Alta, Urgente
+- **Histórico**: Acompanhamento de atendimentos
+- **Anotações**: Observações e comentários
+
+### 5. Sistema de Permissões
+- **Controle de Acesso**: Baseado em roles e permissions
+- **Segurança**: JWT Bearer Token
+- **Auditoria**: Log de ações dos usuários
+- **Personalização**: Permissões granulares
+
+## 🔄 FLUXO DE DESENVOLVIMENTO
+
+### Novas Funcionalidades
+1. **Domain**: Criar/atualizar entidades
+2. **Data**: Configurar mapeamentos e migrations
+3. **API**: DTOs, ViewModels, Services, Queries, Controllers
+4. **Frontend**: Models, services, components
+5. **Testes**: Validar funcionalidade
+
+### Correções de Bugs
+1. **Identificar**: Localizar origem do problema
+2. **Corrigir**: Aplicar correção mínima necessária
+3. **Testar**: Validar correção
+4. **Documentar**: Registrar mudanças
+
+## ⚠️ REGRAS CRÍTICAS
+
+### NUNCA FAZER
+- Modificar entidades sem validação
+- Quebrar contratos de interfaces
+- Ignorar tratamento de erros
+- Criar dependências circulares
+- Usar strings hardcoded
+
+### SEMPRE FAZER
+- Validar entrada de dados
+- Tratar exceções adequadamente
+- Usar async/await corretamente
+- Manter consistência de nomenclatura
+- Seguir padrões estabelecidos
+- Testar funcionalidades
+- Documentar mudanças significativas
+
+## 🎯 OBJETIVOS DE APOIO
+
+### Desenvolvimento
+- Criar novas funcionalidades seguindo padrões
+- Implementar correções de bugs
+- Refatorar código existente
+- Otimizar performance
+- Melhorar arquitetura
+
+### Qualidade
+- Manter consistência de código
+- Seguir convenções estabelecidas
+- Aplicar boas práticas
+- Documentar adequadamente
+- Testar funcionalidades
+
+### Produtividade
+- Sugerir melhorias
+- Identificar problemas
+- Propor soluções
+- Otimizar processos
+- Automatizar tarefas repetitivas

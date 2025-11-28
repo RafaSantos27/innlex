@@ -1,0 +1,33 @@
+<div class="layout-topbar">
+  <div class="topbar-start">
+    <button
+      #menubutton
+      type="button"
+      class="topbar-menubutton p-link p-trigger"
+      (click)="onMenuButtonClick()"
+    >
+      <i class="fa-solid fa-bars"></i>
+    </button>
+
+    <app-breadcrumb class="topbar-breadcrumb"></app-breadcrumb>
+  </div>
+
+  <div class="topbar-end">
+    <ul class="topbar-menu">
+      <li class="ml-3">
+        <button
+          pButton
+          type="button"
+          icon="fa-solid fa-gear"
+          class="p-button-text p-button-secondary p-button-rounded flex-shrink-0"
+          (click)="onConfigButtonClick()"
+        ></button>
+      </li>
+      <li class="topbar-profile">
+        <button type="button" class="p-link" (click)="onProfileButtonClick()">
+          
+        </button>
+      </li>
+    </ul>
+  </div>
+</div>

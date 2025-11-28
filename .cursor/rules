@@ -1,0 +1,176 @@
+# Regras de Arquitetura e Desenvolvimento - InnLex
+
+## 🏗️ ARQUITETURA DO SISTEMA
+
+### Estrutura de Camadas
+- **InnLex.Api**: Camada de apresentação (Controllers, DTOs, ViewModels, Services, Queries)
+- **InnLex.Domain**: Camada de domínio (Entities, Value Objects, Interfaces, Enums)
+- **InnLex.Data**: Camada de dados (DbContext, Mappings, Migrations, Queries)
+- **InnLex.Shared**: Utilitários compartilhados (Extensions, Helpers, Converters)
+- **InnLex.Email**: Serviços de email (Templates, Renderização)
+- **InnLex.App**: Frontend Angular 17 com PrimeNG
+
+### Padrões Arquiteturais Obrigatórios
+- **DDD (Domain-Driven Design)**: Entities como Aggregate Roots
+- **CQRS**: Separação entre Commands (Services) e Queries
+- **Repository Pattern**: Acesso a dados através do DbContext
+- **Dependency Injection**: Todos os serviços registrados no container
+- **FluentValidation**: Validação de entidades e ViewModels
+
+## 🎯 CONVENÇÕES DE NOMENCLATURA
+
+### Backend (.NET)
+- **Controllers**: `[Nome]Controller` (ex: `PessoaController`)
+- **Services**: `I[Nome]Service` (interface) e `[Nome]Service` (implementação)
+- **Queries**: `I[Nome]Queries` (interface) e `[Nome]Queries` (implementação)
+- **DTOs**: `[Nome]DTO` (ex: `PessoaDTO`)
+- **ViewModels**: `[Nome]ViewModel` (ex: `AddPessoaViewModel`)
+- **Entities**: Nome do domínio (ex: `Pessoa`, `Caso`, `Atendimento`)
+- **Enums**: PascalCase (ex: `TipoPessoa`, `SituacaoAtendimento`)
+
+### Frontend (Angular)
+- **Components**: `[nome].component.ts` (ex: `pessoa-form.component.ts`)
+- **Services**: `[nome].service.ts` (ex: `pessoa.service.ts`)
+- **Models**: `[nome]-[tipo].ts` (ex: `pessoa-dtos.ts`, `pessoa-viewmodels.ts`)
+- **Routes**: `[nome].routes.ts` (ex: `pessoa.routes.ts`)
+
+## 🔧 PADRÕES DE DESENVOLVIMENTO
+
+### Controllers
+- SEMPRE herdar de `MainController`
+- Usar `[Authorize("Bearer")]` para autenticação
+- Implementar métodos: `List`, `Get`, `Add`, `Update`, `Delete`
+- Usar `CustomResponse()` para padronizar respostas
+- Validar `ModelState` antes de processar
+
+### Services
+- SEMPRE herdar de `BaseService`
+- Implementar interface correspondente
+- Usar `ExecuteValidation()` para validações
+- Usar `Notify()` para adicionar erros
+- Retornar entidades ou DTOs
+
+### Entities
+- SEMPRE herdar de `Entity`
+- Implementar `IAggregateRoot` quando necessário
+- Propriedades privadas com setters privados
+- Collections como `IReadOnlyCollection`
+- Métodos de negócio para manipular collections
+- Validação através de `Validar()` method
+
+### Queries
+- Implementar interface correspondente
+- Usar `TableFilterModel` para filtros
+- Retornar DTOs ou ViewModels
+- Usar LINQ para consultas complexas
+
+## 🎨 FRONTEND - ANGULAR
+
+### Estrutura de Componentes
+- **Areas**: Organização por funcionalidade (pessoa, caso, atendimento, agenda)
+- **Components**: Componentes específicos da área
+- **Inputs**: Componentes reutilizáveis de entrada
+- **Models**: DTOs e ViewModels TypeScript
+- **Services**: Serviços para comunicação com API
+
+### Tecnologias Frontend
+- **Angular 17**: Framework principal
+- **PrimeNG**: Componentes de UI
+- **PrimeFlex**: Sistema de grid e utilitários CSS
+- **RxJS**: Programação reativa
+- **JWT**: Autenticação
+- **Moment.js**: Manipulação de datas
+
+### Padrões de Componentes
+- **Standalone Components**: Usar `standalone: true`
+- **Reactive Forms**: Para formulários complexos
+- **Template-driven Forms**: Para formulários simples
+- **Services**: Para comunicação com API
+- **Models**: Interfaces TypeScript para tipagem
+
+## 🔒 SEGURANÇA E AUTENTICAÇÃO
+
+### Autenticação
+- **JWT Bearer Token**: Para autenticação de API
+- **Claims-based**: Sistema de permissões
+- **Roles**: Controle de acesso por função
+- **Permissions**: Permissões granulares
+
+### Validação
+- **FluentValidation**: Backend
+- **Angular Validators**: Frontend
+- **ModelState**: Validação de ViewModels
+- **Custom Validators**: Para regras específicas
+
+## 📊 BANCO DE DADOS
+
+### Entity Framework
+- **Code First**: Migrations automáticas
+- **Fluent API**: Configuração de mapeamentos
+- **Soft Delete**: Campo `Ativo` para exclusão lógica
+- **Audit Fields**: `CriadoEm`, `CriadoPor`, `AlteradoEm`, `AlteradoPor`
+
+### Convenções de Tabelas
+- **Nomes**: PascalCase (ex: `Pessoas`, `Casos`)
+- **Chaves**: `Id` como Guid
+- **Auditoria**: Campos de criação e alteração
+- **Soft Delete**: Campo `Ativo` boolean
+
+## 🚀 PERFORMANCE E OTIMIZAÇÃO
+
+### Backend
+- **Query Splitting**: Para evitar N+1 queries
+- **Pagination**: Para listagens grandes
+- **Caching**: Quando apropriado
+- **Async/Await**: Para operações assíncronas
+
+### Frontend
+- **Lazy Loading**: Para rotas e módulos
+- **OnPush**: Para otimização de change detection
+- **TrackBy**: Para listas dinâmicas
+- **Debounce**: Para inputs de busca
+
+## 📝 DOCUMENTAÇÃO E CÓDIGO
+
+### Comentários
+- **XML Documentation**: Para APIs públicas
+- **Comentários explicativos**: Para lógica complexa
+- **README**: Para setup e configuração
+
+### Logs
+- **Serilog**: Para logging estruturado
+- **Níveis**: Debug, Info, Warning, Error, Fatal
+- **Contexto**: Incluir informações relevantes
+
+## 🔄 FLUXO DE DESENVOLVIMENTO
+
+### Novas Funcionalidades
+1. **Domain**: Criar/atualizar entidades
+2. **Data**: Configurar mapeamentos e migrations
+3. **API**: Criar DTOs, ViewModels, Services, Queries, Controllers
+4. **Frontend**: Criar models, services, components
+5. **Testes**: Validar funcionalidade
+
+### Correções de Bugs
+1. **Identificar**: Localizar origem do problema
+2. **Corrigir**: Aplicar correção mínima necessária
+3. **Testar**: Validar correção
+4. **Documentar**: Registrar mudanças
+
+## ⚠️ REGRAS CRÍTICAS
+
+### NUNCA FAZER
+- Modificar entidades sem validação
+- Quebrar contratos de interfaces
+- Ignorar tratamento de erros
+- Criar dependências circulares
+- Usar strings hardcoded
+
+### SEMPRE FAZER
+- Validar entrada de dados
+- Tratar exceções adequadamente
+- Usar async/await corretamente
+- Manter consistência de nomenclatura
+- Seguir padrões estabelecidos
+- Testar funcionalidades
+- Documentar mudanças significativas

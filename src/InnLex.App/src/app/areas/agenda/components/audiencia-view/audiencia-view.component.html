@@ -1,0 +1,93 @@
+<div class="dialog-body">
+  <div class="dialog-content">
+    <div class="col-12 mb-2">
+      <div class="flex flex-column min-w-max pb-4">
+        <div class="grid">
+          <span class="font-semibold col-12 md:col-3 xl:col-3">Título:</span>
+          <span class="col-12 md:col-9 xl:col-9">{{ audiencia?.titulo }}</span>
+        </div>
+        <div class="grid">
+          <span class="font-semibold col-12 md:col-3 xl:col-3">Data:</span>
+          <span class="col-12 md:col-9 xl:col-9"
+            >{{ audiencia?.data | date : "dd/MM/yyyy" }} das
+            {{ audiencia?.horaInicio | date : "HH:mm" }} as
+            {{ audiencia?.horaFim | date : "HH:mm" }}</span
+          >
+        </div>
+        <div class="grid">
+          <span class="font-semibold col-12 md:col-3 xl:col-3"
+            >Responsável:</span
+          >
+          <span class="col-12 md:col-9 xl:col-9">{{
+            audiencia?.responsavel
+          }}</span>
+        </div>
+        <div class="grid">
+          <span class="font-semibold col-12 md:col-3 xl:col-3">Fórum:</span>
+          <span class="col-12 md:col-9 xl:col-9">{{ audiencia?.forum }}</span>
+        </div>
+        <div class="grid">
+          <span class="font-semibold col-12 md:col-3 xl:col-3">Sala:</span>
+          <span class="col-12 md:col-9 xl:col-9">{{ audiencia?.sala }}</span>
+        </div>
+        <div class="grid">
+          <span class="font-semibold col-12 md:col-3 xl:col-3"
+            >Endereço/Local:</span
+          >
+          <span class="col-12 md:col-9 xl:col-9">{{
+            audiencia?.enderecoLocal
+          }}</span>
+        </div>
+        <div class="grid">
+          <span class="font-semibold col-12 md:col-3 xl:col-3"
+            >Modalidade:</span
+          >
+          <span class="col-12 md:col-9 xl:col-9">{{
+            audiencia?.modalidadeDescricao
+          }}</span>
+        </div>
+        <div class="grid">
+          <span class="font-semibold col-12 md:col-3 xl:col-3"
+            >Observações:</span
+          >
+          <span class="col-12 md:col-9 xl:col-9">{{
+            audiencia?.observacao
+          }}</span>
+        </div>
+        <div class="grid">
+          <span class="font-semibold col-12 md:col-3 xl:col-3"
+            >{{ audiencia?.caso?.processo ? "Processo" : "Caso" }}:</span
+          >
+          <span class="col-12 md:col-9 xl:col-9"
+            ><a
+              [routerLink]="[
+                '/casos-processos/visualizar/' +
+                  (audiencia?.caso?.processo ? 'processo' : 'caso'),
+                audiencia?.caso?.id
+              ]"
+              routerLinkActive="router-link-active"
+              class="link"
+              >{{ audiencia?.caso?.titulo }}</a
+            ></span
+          >
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="p-dialog-footer dialog-footer">
+    <p-button
+      type="button"
+      label="Editar"
+      icon="fa-solid fa-edit"
+      styleClass="p-button-secondary"
+      (click)="editar()"
+    />
+    <p-button
+      type="button"
+      label="Fechar"
+      icon="fa-solid fa-close"
+      styleClass="p-button-secondary"
+      (click)="fechar()"
+    />
+  </div>
+</div>

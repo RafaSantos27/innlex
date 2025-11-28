@@ -1,0 +1,246 @@
+<div class="grid">
+  <div class="col-12">
+    <div class="card flex justify-content-between align-items-center p-3">
+      <div class="flex align-items-center">
+        <p-button
+          icon="fa-solid fa-chevron-left"
+          styleClass="p-button-rounded p-button-secondary p-button-text mr-2"
+          pTooltip="Listagem"
+          (click)="lista()"
+        ></p-button>
+        <i class="fa-solid fa-gavel text-xl mr-2"></i>
+        <h4 class="m-0">Visualizar {{ type == 0 ? "Caso" : "Processo" }}</h4>
+      </div>
+      <button
+        pButton
+        pRipple
+        label="Editar"
+        icon="fa-solid fa-edit"
+        class="p-button-primary mr-2"
+        (click)="editar()"
+      ></button>
+    </div>
+  </div>
+</div>
+
+<div class="grid">
+  <div class="col-12">
+    <div class="card p-fluid pb-3">
+      <div class="p-fluid p-formgrid grid">
+        <div class="field col-12 md:col-12 pb-0">
+          <div class="flex align-items-center">
+            <h5>{{ caso?.titulo }}</h5>
+          </div>
+          <p>
+            {{ caso!.processo ? "Processo" : "Caso"
+            }}{{
+              caso!.processoNumero != "" ? " | " + caso!.processoNumero : ""
+            }}
+          </p>
+          <p *ngIf="caso!.pasta">Pasta: {{ caso!.pasta.nome }}</p>
+          <p>Cliente: {{ caso!.clientes[0].pessoa.razaoSocial }}</p>
+          <p>Responsável: {{ caso!.responsavel }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="grid">
+  <div class="col-12">
+    <div class="card p-fluid py-0 px-4 md:px-4">
+      <p-tabView class="col-12">
+        <p-tabPanel header="Resumo">
+          <div class="grid pt-3">
+            <div class="col-12 xl:col-8">
+              <div class="grid">
+                <p-panel [toggleable]="false" class="col-12">
+                  <ng-template pTemplate="header">
+                    <i class="fa-solid fa-folder-open mr-2"></i>
+                    <span class="font-bold"
+                      >Dados do {{ caso!.processo ? "Processo" : "Caso" }}</span
+                    >
+                  </ng-template>
+                  <ng-template pTemplate="icons">
+                    <button
+                      class="p-panel-header-icon p-link mr-2"
+                      pTooltip="Editar"
+                      tooltipPosition="left"
+                    >
+                      <span class="fa-solid fa-edit"></span>
+                    </button>
+                  </ng-template>
+                  <div class="flex flex-column min-w-max pb-4">
+                    <div class="grid" *ngIf="caso?.tipoInstanciaDescricao">
+                      <span class="font-semibold col-12 md:col-3 xl:col-3"
+                        >Instância:</span
+                      >
+                      <span class="col-12 md:col-9 xl:col-9">{{
+                        caso?.tipoInstanciaDescricao
+                      }}</span>
+                    </div>
+                    <div class="grid" *ngIf="caso?.numero">
+                      <span class="font-semibold col-12 md:col-3 xl:col-3"
+                        >Número:</span
+                      >
+                      <span class="col-12 md:col-9 xl:col-9">{{
+                        caso?.numero
+                      }}</span>
+                    </div>
+                    <div class="grid" *ngIf="caso?.acao?.nome">
+                      <span class="font-semibold col-12 md:col-3 xl:col-3"
+                        >Ação:</span
+                      >
+                      <span class="col-12 md:col-9 xl:col-9">{{
+                        caso?.acao?.nome
+                      }}</span>
+                    </div>
+                    <div class="grid" *ngIf="caso?.juizo">
+                      <span class="font-semibold col-12 md:col-3 xl:col-3"
+                        >Juízo:</span
+                      >
+                      <span class="col-12 md:col-9 xl:col-9">{{
+                        caso?.juizo
+                      }}</span>
+                    </div>
+                    <div class="grid" *ngIf="caso?.vara?.nome">
+                      <span class="font-semibold col-12 md:col-3 xl:col-3"
+                        >Vara:</span
+                      >
+                      <span class="col-12 md:col-9 xl:col-9">{{
+                        caso?.vara?.nome
+                      }}</span>
+                    </div>
+                    <div class="grid" *ngIf="caso?.foro?.nome">
+                      <span class="font-semibold col-12 md:col-3 xl:col-3"
+                        >Foro:</span
+                      >
+                      <span class="col-12 md:col-9 xl:col-9">{{
+                        caso?.foro?.nome
+                      }}</span>
+                    </div>
+                    <div class="grid" *ngIf="caso?.link">
+                      <span class="font-semibold col-12 md:col-3 xl:col-3"
+                        >Link do Tribunal:</span
+                      >
+                      <span class="col-12 md:col-9 xl:col-9">{{
+                        caso?.link
+                      }}</span>
+                    </div>
+                    <div class="grid" *ngIf="caso?.valorCausa">
+                      <span class="font-semibold col-12 md:col-3 xl:col-3"
+                        >Valor da Causa:</span
+                      >
+                      <span class="col-12 md:col-9 xl:col-9">{{
+                        caso?.valorCausa | currency : "BRL" : "symbol" : "1.2-2"
+                      }}</span>
+                    </div>
+                    <div class="grid" *ngIf="caso?.valorCondenacao">
+                      <span class="font-semibold col-12 md:col-3 xl:col-3"
+                        >Valor da Condenação:</span
+                      >
+                      <span class="col-12 md:col-9 xl:col-9">{{
+                        caso?.valorCondenacao
+                          | currency : "BRL" : "symbol" : "1.2-2"
+                      }}</span>
+                    </div>
+                    <hr />
+                    <div class="grid" *ngFor="let cliente of caso?.clientes">
+                      <span class="font-semibold col-12 md:col-3 xl:col-3"
+                        >{{ cliente.qualificacao?.nome }}:</span
+                      >
+                      <span class="col-12 md:col-9 xl:col-9"
+                        >{{ cliente.pessoa.razaoSocial }}
+                        <p-tag
+                          *ngIf="cliente.principal"
+                          value="Principal"
+                          class="ml-2"
+                        ></p-tag
+                      ></span>
+                    </div>
+                    <div class="grid" *ngFor="let cliente of caso?.envolvidos">
+                      <span class="font-semibold col-12 md:col-3 xl:col-3"
+                        >{{ cliente.qualificacao?.nome }}:</span
+                      >
+                      <span class="col-12 md:col-9 xl:col-9">{{
+                        cliente.pessoa.razaoSocial
+                      }}</span>
+                    </div>
+                  </div>
+                </p-panel>
+              </div>
+            </div>
+            <div class="col-12 xl:col-4">
+              <div class="grid">
+                <p-panel [toggleable]="false" class="col-12">
+                  <ng-template pTemplate="header">
+                    <i class="fa-solid fa-calendar-check mr-2"></i>
+                    <span class="font-bold">Próxima Atividades</span>
+                  </ng-template>
+                  <ng-template pTemplate="icons">
+                    <button
+                      class="p-panel-header-icon p-link mr-2"
+                      pTooltip="Adicionar"
+                      tooltipPosition="left"
+                    >
+                      <span class="fa-solid fa-plus"></span>
+                    </button>
+                    <button
+                      class="p-panel-header-icon p-link mr-2"
+                      pTooltip="Ver Todas"
+                      tooltipPosition="left"
+                    >
+                      <span class="fa-solid fa-square-up-right"></span>
+                    </button>
+                  </ng-template>
+                  <p class="m-0">
+                    Este processo não possui atividades pendentes.
+                  </p>
+                </p-panel>
+              </div>
+
+              <div class="grid">
+                <p-panel [toggleable]="false" class="col-12">
+                  <ng-template pTemplate="header">
+                    <i class="fa-solid fa-file mr-2"></i>
+                    <span class="font-bold">Documentos</span>
+                  </ng-template>
+                  <ng-template pTemplate="icons">
+                    <button
+                      class="p-panel-header-icon p-link mr-2"
+                      pTooltip="Adicionar"
+                      tooltipPosition="left"
+                    >
+                      <span class="fa-solid fa-plus"></span>
+                    </button>
+                  </ng-template>
+                  <p class="m-0">Nenhum documento encontrado.</p>
+                </p-panel>
+              </div>
+
+              <div class="grid">
+                <p-panel [toggleable]="false" class="col-12">
+                  <ng-template pTemplate="header">
+                    <i class="fa-solid fa-comments mr-2"></i>
+                    <span class="font-bold">Atendimentos</span>
+                  </ng-template>
+                  <ng-template pTemplate="icons">
+                    <button
+                      class="p-panel-header-icon p-link mr-2"
+                      pTooltip="Adicionar"
+                      tooltipPosition="left"
+                    >
+                      <span class="fa-solid fa-plus"></span>
+                    </button>
+                  </ng-template>
+                  <p class="m-0">Nenhum atendimento encontrado.</p>
+                </p-panel>
+              </div>
+            </div>
+          </div>
+        </p-tabPanel>
+        <p-tabPanel header="Atividades"> </p-tabPanel>
+      </p-tabView>
+    </div>
+  </div>
+</div>

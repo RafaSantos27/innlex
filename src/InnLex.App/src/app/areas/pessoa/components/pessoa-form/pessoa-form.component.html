@@ -1,0 +1,690 @@
+<div class="grid" *ngIf="!modal">
+  <div class="col-12">
+    <div class="card flex justify-content-between align-items-center p-3">
+      <div class="flex align-items-center">
+        <p-button
+          icon="fa-solid fa-chevron-left"
+          styleClass="p-button-rounded p-button-secondary p-button-text mr-2"
+          pTooltip="Listagem"
+          (onClick)="lista()"
+        ></p-button>
+        <i class="fa-solid fa-user text-xl mr-2"></i>
+        <h4 class="m-0">{{ actionName }} Contato</h4>
+      </div>
+
+      <div class="flex align-items-center">
+        <button
+          pButton
+          pRipple
+          label="Salvar"
+          icon="fa-solid fa-floppy-disk"
+          class="p-button-primary mr-2"
+          (click)="validateAndSubmit()"
+        ></button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="grid" [formGroup]="form!">
+  <div class="col-12">
+    <div class="card p-fluid pb-3 mb-3">
+      <div class="p-fluid p-formgrid grid">
+        <div class="field col-12 flex flex-wrap pb-0">
+          <div class="flex align-items-center">
+            <p-radioButton
+              name="tipoPessoa"
+              [value]="0"
+              formControlName="tipoPessoa"
+            ></p-radioButton>
+            <label class="ml-2">Pessoa Física</label>
+          </div>
+          <div class="flex align-items-center ml-3">
+            <p-radioButton
+              name="tipoPessoa"
+              [value]="1"
+              formControlName="tipoPessoa"
+            ></p-radioButton>
+            <label class="ml-2">Pessoa Jurídica</label>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="card p-fluid p-1">
+      <div class="p-fluid p-formgrid grid mt-2">
+        <p-tabView class="col-12">
+          <p-tabPanel header="Informações Pessoais">
+            <div class="p-fluid p-formgrid grid mt-2">
+              <app-dropdown-input
+                formControlName="perfil"
+                label="Perfil"
+                [options]="tipoPerfil"
+                dataKey="value"
+                optionValue="value"
+                [autoDisplayFirst]="true"
+                class="col-2"
+              ></app-dropdown-input>
+              <app-text-input
+                formControlName="razaoSocial"
+                [label]="
+                  form!.controls.tipoPessoa.value == 0 ? 'Nome' : 'Razão Social'
+                "
+                [placeholder]="
+                  'Digite ' +
+                  (form!.controls.tipoPessoa.value == 0
+                    ? 'o nome'
+                    : 'a razão social')
+                "
+                class="col-5"
+              ></app-text-input>
+              <app-text-input
+                formControlName="nomeFantasia"
+                [label]="
+                  form!.controls.tipoPessoa.value == 0
+                    ? 'Apelido'
+                    : 'Nome Fantasia'
+                "
+                [placeholder]="
+                  'Digite ' +
+                  (form!.controls.tipoPessoa.value == 0
+                    ? 'o apelido'
+                    : 'o nome fantasia')
+                "
+                class="col-5"
+              ></app-text-input>
+            </div>
+            <ng-container formArrayName="telefones">
+              <ng-container
+                *ngFor="
+                  let telefone of form!.controls.telefones.controls;
+                  let i = index;
+                  let first = first
+                "
+              >
+                <div
+                  class="p-fluid p-formgrid grid"
+                  [formGroupName]="i"
+                  [ngClass]="first ? 'mt-2' : ''"
+                >
+                  <app-dropdown-input
+                    formControlName="tipoTelefone"
+                    label="Tipo Telefone"
+                    [options]="tipoTelefone"
+                    [autoDisplayFirst]="false"
+                    class="col-2"
+                  ></app-dropdown-input>
+                  <app-masked-text-input
+                    formControlName="numero"
+                    label="Número"
+                    placeholder="Digite o telefone"
+                    class="col-5"
+                    mask="(00) 0000-0000||(00) 00000-0000"
+                  ></app-masked-text-input>
+                  <app-text-input
+                    formControlName="operadora"
+                    label="Operadora"
+                    placeholder="Digite a operadora"
+                    [ngClass]="
+                      form!.controls.telefones.controls.length > 1
+                        ? 'col-4 md:col-4'
+                        : 'col-5 md:col-5'
+                    "
+                  ></app-text-input>
+                  <div
+                    class="field col-1 md:col-1 pt-5"
+                    *ngIf="form!.controls.telefones.controls.length > 1"
+                  >
+                    <p-button
+                      icon="fa-solid fa-remove"
+                      styleClass="p-button-secondary"
+                      (onClick)="form!.controls.telefones.removeAt(i)"
+                    ></p-button>
+                  </div>
+                </div>
+              </ng-container>
+              <div class="p-fluid p-formgrid grid">
+                <div class="field col-12 md:col-12 pb-0">
+                  <p-button
+                    label="Adicionar telefone"
+                    styleClass="p-button-text p-button-sm"
+                    (onClick)="addTelefone(form!, null)"
+                  ></p-button>
+                </div>
+              </div>
+            </ng-container>
+
+            <ng-container formArrayName="emails">
+              <ng-container
+                *ngFor="
+                  let email of form!.controls.emails.controls;
+                  let i = index;
+                  let first = first
+                "
+              >
+                <div class="p-fluid p-formgrid grid mt-1" [formGroupName]="i">
+                  <app-dropdown-input
+                    formControlName="tipoEmail"
+                    label="Tipo E-mail"
+                    [options]="tipoEmail"
+                    [autoDisplayFirst]="false"
+                    class="col-2"
+                  ></app-dropdown-input>
+                  <app-text-input
+                    formControlName="valor"
+                    label="E-mail"
+                    placeholder="Digite o email"
+                    [ngClass]="
+                      form!.controls.emails.controls.length > 1
+                        ? 'col-9 md:col-9'
+                        : 'col-10 md:col-10'
+                    "
+                  ></app-text-input>
+                  <div
+                    class="field col-1 md:col-1 pt-5"
+                    *ngIf="form!.controls.emails.controls.length > 1"
+                  >
+                    <p-button
+                      icon="fa-solid fa-remove"
+                      styleClass="p-button-secondary"
+                      (onClick)="form!.controls.emails.removeAt(i)"
+                    ></p-button>
+                  </div>
+                </div>
+              </ng-container>
+              <div class="p-fluid p-formgrid grid">
+                <div class="field col-12 md:col-12 pb-0">
+                  <p-button
+                    label="Adicionar e-mail"
+                    styleClass="p-button-text p-button-sm"
+                    (onClick)="addEmail(form!, null)"
+                  ></p-button>
+                </div>
+              </div>
+            </ng-container>
+
+            <ng-container formArrayName="sites">
+              <ng-container
+                *ngFor="
+                  let site of form!.controls.sites.controls;
+                  let i = index;
+                  let first = first
+                "
+              >
+                <div class="p-fluid p-formgrid grid mt-1" [formGroupName]="i">
+                  <app-text-input
+                    formControlName="valor"
+                    label="Site"
+                    placeholder="Digite o site"
+                    [ngClass]="
+                      form!.controls.sites.controls.length > 1
+                        ? 'col-11 md:col-11'
+                        : 'col-12 md:col-12'
+                    "
+                  ></app-text-input>
+                  <div
+                    class="field col-1 md:col-1 pt-5"
+                    *ngIf="form!.controls.sites.controls.length > 1"
+                  >
+                    <p-button
+                      icon="fa-solid fa-remove"
+                      styleClass="p-button-secondary"
+                      (onClick)="form!.controls.sites.removeAt(i)"
+                    ></p-button>
+                  </div>
+                </div>
+              </ng-container>
+              <div class="p-fluid p-formgrid grid">
+                <div class="field col-12 md:col-12 pb-0">
+                  <p-button
+                    label="Adicionar site"
+                    styleClass="p-button-text p-button-sm"
+                    (onClick)="addSite(form!, null)"
+                  ></p-button>
+                </div>
+              </div>
+            </ng-container>
+
+            <ng-container formArrayName="enderecos">
+              <ng-container
+                *ngFor="
+                  let endereco of form!.controls.enderecos.controls;
+                  let i = index;
+                  let first = first
+                "
+              >
+                <div
+                  class="p-fluid p-formgrid grid mt-1"
+                  [formGroupName]="i"
+                  [ngClass]="!first ? 'mt-2' : ''"
+                >
+                  <app-dropdown-input
+                    formControlName="tipoEndereco"
+                    [label]="first ? 'Tipo Endereço' : ''"
+                    [options]="tipoEndereco"
+                    [autoDisplayFirst]="false"
+                    class="col-2"
+                  ></app-dropdown-input>
+                  <app-masked-text-input
+                    formControlName="cep"
+                    [label]="first ? 'CEP' : ''"
+                    placeholder="Digite o CEP"
+                    mask="00.000-000"
+                    [ngClass]="
+                      form!.controls.enderecos.length > 1
+                        ? 'col-9 md:col-9'
+                        : 'col-10 md:col-10'
+                    "
+                    (lostfocus)="buscaCep($event, i)"
+                  ></app-masked-text-input>
+                  <div
+                    class="field col-1 md:col-1"
+                    [ngClass]="first ? 'pt-5' : 'pt-0'"
+                    *ngIf="form!.controls.enderecos.controls.length > 1"
+                  >
+                    <p-button
+                      icon="fa-solid fa-remove"
+                      styleClass="p-button-secondary"
+                      (onClick)="form!.controls.enderecos.removeAt(i)"
+                    ></p-button>
+                  </div>
+                  <app-text-input
+                    formControlName="logradouro"
+                    [label]="first ? 'Logradouro' : ''"
+                    placeholder="Digite o logradouro"
+                    class="col-6"
+                  ></app-text-input>
+                  <app-text-input
+                    formControlName="numero"
+                    [label]="first ? 'Número' : ''"
+                    placeholder="Digite o número"
+                    class="col-3"
+                  ></app-text-input>
+                  <app-text-input
+                    formControlName="complemento"
+                    [label]="first ? 'Complemento' : ''"
+                    placeholder="Digite o complemento"
+                    class="col-3"
+                  ></app-text-input>
+                  <app-text-input
+                    formControlName="bairro"
+                    [label]="first ? 'Bairro' : ''"
+                    placeholder="Digite o bairro"
+                    class="col-5"
+                  ></app-text-input>
+                  <app-text-input
+                    formControlName="cidade"
+                    [label]="first ? 'Cidade' : ''"
+                    placeholder="Digite a cidade"
+                    class="col-5"
+                  ></app-text-input>
+                  <app-dropdown-input
+                    formControlName="uf"
+                    [label]="first ? 'Estado' : ''"
+                    [options]="uf"
+                    [autoDisplayFirst]="false"
+                    class="col-2"
+                  ></app-dropdown-input>
+                </div>
+              </ng-container>
+              <div class="p-fluid p-formgrid grid">
+                <div class="field col-12 md:col-12 pb-0">
+                  <p-button
+                    label="Adicionar endereço"
+                    styleClass="p-button-text p-button-sm"
+                    (onClick)="addEndereco(form!, null)"
+                  ></p-button>
+                </div>
+              </div>
+            </ng-container>
+          </p-tabPanel>
+
+          <p-tabPanel header="Informações Complementares">
+            <ng-container formGroupName="complemento">
+              <div class="p-fluid p-formgrid grid mt-2">
+                <app-date-input
+                  *ngIf="form!.controls.tipoPessoa.value == 0"
+                  formControlName="nascimento"
+                  label="Nascimento"
+                  class="col-4"
+                ></app-date-input>
+                <app-text-input
+                  formControlName="empresa"
+                  [label]="
+                    form!.controls.tipoPessoa.value == 0 ? 'Empresa' : 'Contato'
+                  "
+                  [placeholder]="
+                    'Digite ' +
+                    (form!.controls.tipoPessoa.value == 0
+                      ? 'a empresa'
+                      : 'o contato')
+                  "
+                  [class]="
+                    form!.controls.tipoPessoa.value == 0
+                      ? 'col-9 md:col-9'
+                      : 'col-6 md:col-6'
+                  "
+                ></app-text-input>
+                <app-text-input
+                  formControlName="profissao"
+                  [label]="
+                    form!.controls.tipoPessoa.value == 0 ? 'Profissão' : 'Cargo'
+                  "
+                  [placeholder]="
+                    'Digite ' +
+                    (form!.controls.tipoPessoa.value == 0
+                      ? 'a profissão'
+                      : 'o cargo')
+                  "
+                  class="col-3 md:col-3"
+                ></app-text-input>
+                <app-text-input
+                  formControlName="atividadeEconomica"
+                  label="Atividade Econômica"
+                  placeholder="Digite a atividade econômica"
+                  class="col-3 md:col-3"
+                ></app-text-input>
+                <app-text-input
+                  *ngIf="form!.controls.tipoPessoa.value == 0"
+                  formControlName="estadoCivil"
+                  label="Estado Civil"
+                  placeholder="Digite o estado civil"
+                  class="col-3 md:col-3"
+                ></app-text-input>
+                <app-dropdown-input
+                  formControlName="tratamento"
+                  label="Tratamento"
+                  [options]="tratamento"
+                  [autoDisplayFirst]="false"
+                  class="col-3"
+                ></app-dropdown-input>
+                <app-text-input
+                  formControlName="codigo"
+                  label="Código"
+                  placeholder="Digite o códgio"
+                  class="col-3 md:col-3"
+                ></app-text-input>
+                <app-text-input
+                  *ngIf="form!.controls.tipoPessoa.value == 0"
+                  formControlName="nomePai"
+                  label="Nome do Pai"
+                  placeholder="Digite o nome do pai"
+                  class="col-3 md:col-3"
+                ></app-text-input>
+                <app-text-input
+                  *ngIf="form!.controls.tipoPessoa.value == 0"
+                  formControlName="nomeMae"
+                  label="Nome da Mãe"
+                  placeholder="Digite o nome da mãe"
+                  class="col-3 md:col-3"
+                ></app-text-input>
+                <app-text-input
+                  *ngIf="form!.controls.tipoPessoa.value == 0"
+                  formControlName="naturalidade"
+                  label="Naturalidade"
+                  placeholder="Digite a naturalidade"
+                  class="col-3 md:col-3"
+                ></app-text-input>
+                <app-text-input
+                  *ngIf="form!.controls.tipoPessoa.value == 0"
+                  formControlName="nacionalidade"
+                  label="Nacionalidade"
+                  placeholder="Digite a nacionalidade"
+                  class="col-3 md:col-3"
+                ></app-text-input>
+                <app-textarea-input
+                  formControlName="comentarios"
+                  label="Comentários"
+                  placeholder="Digite um comentário"
+                  class="col-12 md:col-12"
+                  rows="5"
+                ></app-textarea-input>
+              </div>
+              <ng-container formGroupName="contaBancaria">
+                <h6>Conta Bancária</h6>
+                <div class="p-fluid p-formgrid grid pt-4">
+                  <app-dropdown-input
+                    formControlName="tipoContaBancaria"
+                    label="Tipo Conta"
+                    [options]="tipoContaBancaria"
+                    [autoDisplayFirst]="false"
+                    class="col-2"
+                  ></app-dropdown-input>
+                  <app-text-input
+                    formControlName="banco"
+                    label="Banco"
+                    placeholder="Digite o banco"
+                    class="col-4 md:col-4"
+                  ></app-text-input>
+                  <app-text-input
+                    formControlName="agencia"
+                    label="Agência"
+                    placeholder="Digite a agência"
+                    class="col-3 md:col-3"
+                  ></app-text-input>
+                  <app-text-input
+                    formControlName="conta"
+                    label="Conta"
+                    placeholder="Digite a conta"
+                    class="col-3 md:col-3"
+                  ></app-text-input>
+                  <app-text-input
+                    formControlName="pix"
+                    label="Pix"
+                    placeholder="Digite o pix"
+                    class="col-3 md:col-3"
+                  ></app-text-input>
+                </div>
+              </ng-container>
+            </ng-container>
+          </p-tabPanel>
+
+          <p-tabPanel header="Documentação">
+            <ng-container formGroupName="documentacao">
+              <div class="p-fluid p-formgrid grid mt-2">
+                <app-masked-text-input
+                  formControlName="inscricaoFederal"
+                  [label]="
+                    form!.controls.tipoPessoa.value == 0 ? 'CPF' : 'CNPJ'
+                  "
+                  [placeholder]="
+                    'Digite o ' +
+                    (form!.controls.tipoPessoa.value == 0 ? 'CPF' : 'CNPJ')
+                  "
+                  [mask]="
+                    form!.controls.tipoPessoa.value == 0
+                      ? '000.000.000-00'
+                      : '00.000.000/0000-00'
+                  "
+                  class="col-3 md:col-3"
+                ></app-masked-text-input>
+                <app-text-input
+                  *ngIf="form!.controls.tipoPessoa.value == 1"
+                  formControlName="inscricaoEstadual"
+                  label="Inscrição Estadual"
+                  placeholder="Digite a inscrição estadual"
+                  class="col-3 md:col-3"
+                ></app-text-input>
+                <app-text-input
+                  *ngIf="form!.controls.tipoPessoa.value == 1"
+                  formControlName="inscricaoMunicipal"
+                  label="Inscrição Municipal"
+                  placeholder="Digite a inscrição municipal"
+                  class="col-3 md:col-3"
+                ></app-text-input>
+                <app-dropdown-input
+                  *ngIf="form!.controls.tipoPessoa.value == 1"
+                  formControlName="optanteSimples"
+                  label="Optante Simples Naciona"
+                  [options]="simNao"
+                  [autoDisplayFirst]="false"
+                  class="col-2"
+                ></app-dropdown-input>
+                <app-text-input
+                  *ngIf="form!.controls.tipoPessoa.value == 0"
+                  formControlName="rg"
+                  label="RG"
+                  placeholder="Número/emissão/emissor"
+                  class="col-3 md:col-3"
+                ></app-text-input>
+                <app-text-input
+                  *ngIf="form!.controls.tipoPessoa.value == 0"
+                  formControlName="ctps"
+                  label="CTPS"
+                  placeholder="Número/série/emissão/UF"
+                  class="col-3 md:col-3"
+                ></app-text-input>
+                <app-text-input
+                  *ngIf="form!.controls.tipoPessoa.value == 0"
+                  formControlName="pis"
+                  label="PIS"
+                  placeholder="Número"
+                  class="col-3 md:col-3"
+                ></app-text-input>
+                <app-text-input
+                  *ngIf="form!.controls.tipoPessoa.value == 0"
+                  formControlName="tituloEleitor"
+                  label="Título de Eleitor"
+                  placeholder="Número/zona/sessão"
+                  class="col-3 md:col-3"
+                ></app-text-input>
+                <app-text-input
+                  *ngIf="form!.controls.tipoPessoa.value == 0"
+                  formControlName="cnh"
+                  label="CNH"
+                  placeholder="Número/categoria/vencimento"
+                  class="col-3 md:col-3"
+                ></app-text-input>
+                <app-text-input
+                  *ngIf="form!.controls.tipoPessoa.value == 0"
+                  formControlName="passaporte"
+                  label="Passaporte"
+                  placeholder="Número/tipo/emissor/autoridade/vencimento"
+                  class="col-3 md:col-3"
+                ></app-text-input>
+                <app-text-input
+                  *ngIf="form!.controls.tipoPessoa.value == 0"
+                  formControlName="certidaoReservista"
+                  label="Certidão de Reservista"
+                  placeholder="Número/espécie/categoria"
+                  class="col-3 md:col-3"
+                ></app-text-input>
+              </div>
+            </ng-container>
+          </p-tabPanel>
+
+          <p-tabPanel header="Credenciais">
+            <ng-container formArrayName="credenciais">
+              <ng-container
+                *ngFor="
+                  let credencial of form!.controls.credenciais.controls;
+                  let i = index;
+                  let first = first
+                "
+              >
+                <div class="p-fluid p-formgrid grid mt-2" [formGroupName]="i">
+                  <app-text-input
+                    formControlName="descricao"
+                    [label]="first ? 'Descrição' : ''"
+                    placeholder="Digite a descrição"
+                    class="col-4 md:col-4"
+                  ></app-text-input>
+                  <app-text-input
+                    formControlName="usuario"
+                    [label]="first ? 'Usuário' : ''"
+                    placeholder="Digite o usuário"
+                    class="col-4 md:col-4"
+                  ></app-text-input>
+                  <app-password-input
+                    formControlName="senha"
+                    [label]="first ? 'Senha' : ''"
+                    placeholder="Digite a senha"
+                    [class]="
+                      form!.controls.credenciais.controls.length == 1
+                        ? 'col-4 md:col-4'
+                        : 'col-3 md:col-3'
+                    "
+                  ></app-password-input>
+                  <div
+                    class="field col-1 md:col-1"
+                    [ngClass]="first ? 'pt-5' : 'pt-0'"
+                    *ngIf="form!.controls.credenciais.controls.length > 1"
+                  >
+                    <p-button
+                      icon="fa-solid fa-remove"
+                      styleClass="p-button-secondary"
+                      (onClick)="form!.controls.credenciais.removeAt(i)"
+                    ></p-button>
+                  </div>
+                  <app-textarea-input
+                    formControlName="comentarios"
+                    [label]="first ? 'Comentários' : ''"
+                    placeholder="Digite um comentário"
+                    rows="3"
+                    class="col-12 md:col-12"
+                  ></app-textarea-input>
+                </div>
+              </ng-container>
+              <div class="p-fluid p-formgrid grid">
+                <div class="field col-12 md:col-12 pt-0 pb-0">
+                  <p-button
+                    label="Adicionar credencial"
+                    styleClass="p-button-text p-button-sm"
+                    (onClick)="addCredencial(form!, null)"
+                  ></p-button>
+                </div>
+              </div>
+            </ng-container>
+          </p-tabPanel>
+
+          <p-tabPanel header="Notas">
+            <ng-container formArrayName="notas">
+              <ng-container
+                *ngFor="
+                  let nota of form!.controls.notas.controls;
+                  let i = index;
+                  let first = first
+                "
+              >
+                <div class="p-fluid p-formgrid grid mt-2" [formGroupName]="i">
+                  <app-text-input
+                    formControlName="titulo"
+                    [label]="first ? 'Título' : ''"
+                    placeholder="Digite o título"
+                    class="col-5 md:col-6"
+                  ></app-text-input>
+                  <div
+                    class="field col-1 md:col-1"
+                    [ngClass]="first ? 'pt-5' : 'pt-0'"
+                    *ngIf="form!.controls.notas.controls.length > 1"
+                  >
+                    <p-button
+                      icon="fa-solid fa-remove"
+                      styleClass="p-button-secondary"
+                      (onClick)="form!.controls.notas.removeAt(i)"
+                    ></p-button>
+                  </div>
+                  <app-textarea-input
+                    formControlName="descricao"
+                    [label]="first ? 'Descrição' : ''"
+                    placeholder="Digite a descrição"
+                    rows="3"
+                    class="col-12 md:col-12"
+                  ></app-textarea-input>
+                </div>
+              </ng-container>
+              <div class="p-fluid p-formgrid grid">
+                <div class="field col-12 md:col-12 pt-0 pb-0">
+                  <p-button
+                    label="Adicionar nota"
+                    styleClass="p-button-text p-button-sm"
+                    (onClick)="addNota(form!, null)"
+                  ></p-button>
+                </div>
+              </div>
+            </ng-container>
+          </p-tabPanel>
+        </p-tabView>
+      </div>
+    </div>
+  </div>
+</div>

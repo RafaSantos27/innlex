@@ -1,0 +1,31 @@
+:host {
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+:host(.ng-dirty.ng-invalid) ::ng-deep .p-component {
+  border-color: #e24c4c;
+}
+
+:host(.ng-touched.ng-invalid) ::ng-deep .p-component {
+    border-color: #e24c4c;
+}
+
+.inputgroup {
+  display: block;
+  position: relative;
+}
+
+::ng-deep p-autocomplete.button-visible {
+  .p-autocomplete-input {
+    padding-right: 2.65em;
+  }
+}
+
+.overlay-button {
+  position: absolute;
+  right: 0.90em;
+  top: 50%;
+  margin-top: -.50em;
+  cursor: pointer;
+}

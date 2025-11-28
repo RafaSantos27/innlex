@@ -1,0 +1,114 @@
+<div class="dialog-body">
+  <div class="dialog-content">
+    <div class="col-12 mb-2" [formGroup]="form!">
+      <div class="p-fluid p-formgrid grid">
+        <app-text-input
+          formControlName="titulo"
+          label="Título"
+          placeholder="Descrição do evento"
+          class="col-12"
+        ></app-text-input>
+      </div>
+      <div class="p-fluid p-formgrid grid pt-3">
+        <app-checkbox-input
+          formControlName="diaTodo"
+          label="Dia Todo"
+          class="col-12"
+          [horizontalLabel]="true"
+        ></app-checkbox-input>
+      </div>
+      <div class="p-fluid p-formgrid grid pt-3">
+        <app-date-input
+          formControlName="dataInicio"
+          label="Data Início"
+          [class]="
+            form!.controls.diaTodo.getRawValue() == false ? 'col-4' : 'col-6'
+          "
+          (onDateSelected)="dataSelecionada($event)"
+        ></app-date-input>
+        <app-hour-input
+          *ngIf="form!.controls.diaTodo.getRawValue() == false"
+          formControlName="horaInicio"
+          label="Hora Início"
+          class="col-2"
+          [showLabel]="false"
+        ></app-hour-input>
+        <app-date-input
+          formControlName="dataFim"
+          label="Data Fim"
+          [class]="
+            form!.controls.diaTodo.getRawValue() == false ? 'col-4' : 'col-6'
+          "
+        ></app-date-input>
+        <app-hour-input
+          *ngIf="form!.controls.diaTodo.getRawValue() == false"
+          formControlName="horaFim"
+          label="Hora Fim"
+          class="col-2"
+          [showLabel]="false"
+        ></app-hour-input>
+        <app-text-input
+          formControlName="enderecoLocal"
+          label="Endereço ou Local"
+          class="col-8"
+        ></app-text-input>
+        <app-dropdown-input
+          formControlName="modalidade"
+          label="Modalide"
+          [options]="modalidades"
+          class="col-4"
+        ></app-dropdown-input>
+        <app-integer-input
+          formControlName="alerta"
+          label="Alerta"
+          class="col-2"
+        >
+        </app-integer-input>
+        <app-dropdown-input
+          formControlName="tipoAlerta"
+          label="&nbsp;"
+          [options]="tiposAlerta"
+          class="col-4"
+        ></app-dropdown-input>
+        <app-dropdown-input
+          formControlName="responsavel"
+          label="Responsável"
+          [options]="responsaveis"
+          optionValue="id"
+          optionLabel="nome"
+          class="col-6"
+        ></app-dropdown-input>
+        <app-textarea-input
+          formControlName="observacao"
+          label="Observação"
+          placeholder="Observações do prazo"
+          [rows]="3"
+          class="col-12"
+        ></app-textarea-input>
+        <app-processo-caso-atendimento-input
+          formControlName="casoAtendimento"
+          label="Processo, Caso ou Atendimento"
+          placeholder="Encontre o processo caso ou atendimento"
+          class="col-12"
+          (onchange)="casoAtendimentoSelecionado($event)"
+        ></app-processo-caso-atendimento-input>
+      </div>
+    </div>
+  </div>
+  <div class="p-dialog-footer dialog-footer">
+    <p-button
+      type="button"
+      label="Salvar"
+      icon="fa-solid fa-save"
+      styleClass="p-button-secondary"
+      (click)="onSubmit()"
+    />
+    <p-button
+      type="button"
+      label="Fechar"
+      icon="fa-solid fa-close"
+      styleClass="p-button-secondary"
+      (click)="fechar()"
+    />
+  </div>
+</div>

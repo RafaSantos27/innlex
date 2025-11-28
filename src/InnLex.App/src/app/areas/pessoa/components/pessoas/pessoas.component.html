@@ -1,0 +1,162 @@
+<div class="grid">
+  <div class="col-12">
+      <div class="card flex justify-content-between align-items-center p-3">
+          <h4 class="mb-0">
+              <i class="fa-solid fa-users"></i>
+              Contatos
+          </h4>
+          <div>
+              <button
+                  pButton
+                  pRipple
+                  label="Novo"
+                  icon="fa-solid fa-plus"
+                  class="p-button-success mr-2"
+                  (click)="criar()"
+              ></button>
+          </div>
+      </div>
+  </div>
+</div>
+
+<div class="grid">
+    <div class="col-12">
+        <p-table
+            #table
+            [value]="data.list"
+            (onLazyLoad)="loadData($event)"
+            [lazy]="true"
+            [rows]="25"
+            [showCurrentPageReport]="true"
+            [rowsPerPageOptions]="[10, 25, 50]"
+            [totalRecords]="data.totalResults"
+            [paginator]="true"
+            currentPageReportTemplate="Exibindo {first} a {last} de {totalRecords} registro(s)"
+            [tableStyle]="{ 'min-width': '50rem' }"
+            styleClass="p-datatable-gridlines"
+            stateStorage="session"
+            [stateKey]="sessionKey"
+        >
+            <ng-template pTemplate="caption">
+                <div class="flex justify-content-end">
+                    <button
+                        pButton
+                        label="Limpar Filtros"
+                        class="p-button-outlined"
+                        icon="fa-solid fa-filter-circle-xmark"
+                        (click)="table.clear()"
+                    ></button>
+                </div>
+            </ng-template>
+            <ng-template pTemplate="header" let-columns>
+                <tr>
+                    <th pSortableColumn="tipoPessoa">
+                        <div
+                            class="flex justify-content-between align-items-center"
+                        >
+                            Tipo
+                            <p-sortIcon field="tipoPessoaDescricao"></p-sortIcon>
+                            <p-columnFilter
+                                type="text"
+                                field="tipoPessoaDescricao"
+                                display="menu"
+                                class="ml-auto"
+                            ></p-columnFilter>
+                        </div>
+                    </th>
+                    <th pSortableColumn="razaoSocial">
+                        <div
+                            class="flex justify-content-between align-items-center"
+                        >
+                            Nome
+                            <p-sortIcon field="razaoSocial"></p-sortIcon>
+                            <p-columnFilter
+                                type="text"
+                                field="razaoSocial"
+                                display="menu"
+                                class="ml-auto"
+                            ></p-columnFilter>
+                        </div>
+                    </th>
+                    <th pSortableColumn="cpf">
+                        <div
+                            class="flex justify-content-between align-items-center"
+                        >
+                            CPF
+                            <p-sortIcon field="cpf"></p-sortIcon>
+                            <p-columnFilter
+                                type="text"
+                                field="cpf"
+                                display="menu"
+                                class="ml-auto"
+                            ></p-columnFilter>
+                        </div>
+                    </th>
+                    <th pSortableColumn="email">
+                        <div
+                            class="flex justify-content-between align-items-center"
+                        >
+                            E-mail
+                            <p-sortIcon field="email"></p-sortIcon>
+                            <p-columnFilter
+                                type="text"
+                                field="email"
+                                display="menu"
+                                class="ml-auto"
+                            ></p-columnFilter>
+                        </div>
+                    </th>
+                    <th>
+                        <div
+                            pSortableColumn="ativo"
+                            class="flex align-items-center"
+                        >
+                            Ativo
+                            <p-sortIcon field="ativo"></p-sortIcon>
+                            <p-columnFilter
+                                type="boolean"
+                                field="ativo"
+                                display="menu"
+                            ></p-columnFilter>
+                        </div>
+                    </th>
+                    <th>
+                        <div
+                            class="flex align-items-center justify-content-center"
+                        >
+                            Ações
+                        </div>
+                    </th>
+                </tr>
+            </ng-template>
+            <ng-template pTemplate="body" let-value let-columns="columns">
+                <tr>
+                    <td>{{ value.tipoPessoaDescricao }}</td>
+                    <td><a [routerLink]="['visualizar', value.id]" routerLinkActive="router-link-active" class="link">{{ value.razaoSocial }}</a></td>
+                    <td>{{ value.cpf }}</td>
+                    <td>{{ value.email }}</td>
+                    <td>{{ value.ativo ? "Sim" : "Não" }}</td>
+                    <td class="flex align-items-center justify-content-center">
+                        <p-button
+                            styleClass="p-button-sm p-button-secondary"
+                            icon="fa-solid fa-edit"
+                            pTooltip="Editar"
+                            (onClick)="editar(value.id)"
+                        ></p-button>
+
+                        &nbsp;
+
+                        <p-button
+                            styleClass="p-button-sm p-button-danger"
+                            icon="fa-solid fa-trash"
+                            pTooltip="Excluir"
+                            (onClick)="excluir(value.id, value.razaoSocial)"
+                        ></p-button>
+                    </td>
+                </tr>
+            </ng-template>
+        </p-table>
+    </div>
+</div>
+
+<p-confirmDialog></p-confirmDialog>

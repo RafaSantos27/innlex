@@ -1,0 +1,157 @@
+<p-table
+  #table
+  [value]="data.list"
+  (onLazyLoad)="loadData($event)"
+  [lazy]="true"
+  [rows]="25"
+  [showCurrentPageReport]="true"
+  [rowsPerPageOptions]="[10, 25, 50]"
+  [totalRecords]="data.totalResults"
+  [paginator]="true"
+  currentPageReportTemplate="Exibindo {first} a {last} de {totalRecords} registro(s)"
+  [tableStyle]="{ 'min-width': '50rem' }"
+  styleClass="p-datatable-gridlines"
+  stateStorage="session"
+  [stateKey]="sessionKey"
+>
+  <ng-template pTemplate="caption">
+    <div class="flex justify-content-end">
+      <div *ngIf="pessoaId() != null && this.clienteCriar != null">
+        <button
+          pButton
+          pRipple
+          label="Adicionar"
+          icon="fa-solid fa-plus"
+          class="p-button-outlined p-button-success mr-2"
+          (click)="menu.toggle($event)"
+        ></button>
+        <p-menu #menu [model]="acoesCriar" [popup]="true" appendTo="body" />
+      </div>
+      <button
+        pButton
+        label="Limpar Filtros"
+        class="p-button-outlined"
+        icon="fa-solid fa-filter-circle-xmark"
+        (click)="table.clear()"
+      ></button>
+    </div>
+  </ng-template>
+  <ng-template pTemplate="header" let-columns>
+    <tr>
+      <th pSortableColumn="titulo">
+        <div class="flex justify-content-between align-items-center">
+          Título
+          <p-sortIcon field="titulo"></p-sortIcon>
+          <p-columnFilter
+            type="text"
+            field="titulo"
+            display="menu"
+            class="ml-auto"
+          ></p-columnFilter>
+        </div>
+      </th>
+      <th pSortableColumn="tipo">
+        <div class="flex justify-content-between align-items-center">
+          Tipo
+          <p-sortIcon field="tipo"></p-sortIcon>
+          <p-columnFilter
+            type="text"
+            field="tipo"
+            display="menu"
+            class="ml-auto"
+          ></p-columnFilter>
+        </div>
+      </th>
+      <th pSortableColumn="cliente" *ngIf="pessoaId() == null">
+        <div class="flex justify-content-between align-items-center">
+          Cliente
+          <p-sortIcon field="cliente"></p-sortIcon>
+          <p-columnFilter
+            type="text"
+            field="cliente"
+            display="menu"
+            class="ml-auto"
+          ></p-columnFilter>
+        </div>
+      </th>
+      <th *ngIf="pessoaId() != null">
+        <div class="flex justify-content-between align-items-center">
+          Cliente
+        </div>
+      </th>
+      <th pSortableColumn="pasta">
+        <div class="flex justify-content-between align-items-center">
+          Pasta
+          <p-sortIcon field="pasta"></p-sortIcon>
+          <p-columnFilter
+            type="text"
+            field="pasta"
+            display="menu"
+            class="ml-auto"
+          ></p-columnFilter>
+        </div>
+      </th>
+      <th>
+        <div pSortableColumn="ativo" class="flex align-items-center">
+          Ativo
+          <p-sortIcon field="ativo"></p-sortIcon>
+          <p-columnFilter
+            type="boolean"
+            field="ativo"
+            display="menu"
+          ></p-columnFilter>
+        </div>
+      </th>
+      <th>
+        <div class="flex align-items-center justify-content-center">Ações</div>
+      </th>
+    </tr>
+  </ng-template>
+  <ng-template pTemplate="body" let-value let-columns="columns">
+    <tr>
+      <td>
+        <a
+          [routerLink]="[
+            'visualizar/' + (value.processo ? 'processo' : 'caso') + '/',
+            value.id
+          ]"
+          routerLinkActive="router-link-active"
+          class="link"
+          >{{ value.titulo }}</a
+        >
+      </td>
+      <td>
+        {{ value.tipo }}
+        <br *ngIf="value.processoNumero != ''" />
+        <span
+          *ngIf="value.processoNumero != ''"
+          class="hand"
+          (click)="copiarProcesso(value.processoNumero)"
+          pTooltip="Copiar Processo"
+          >{{ value.processoNumero }} <i class="fa-solid fa-copy"></i
+        ></span>
+      </td>
+      <td>
+        <a
+          (click)="previewPessoa($event, value.clienteId)"
+          href="#"
+          routerLinkActive="router-link-active"
+          class="link"
+          >{{ value.cliente }}</a
+        >
+      </td>
+      <td>{{ value.pasta }}</td>
+      <td>{{ value.ativo ? "Sim" : "Não" }}</td>
+      <td class="flex align-items-center justify-content-center">
+        <p-button
+          styleClass="p-button-sm p-button-secondary"
+          icon="fa-solid fa-edit"
+          pTooltip="Editar"
+          (onClick)="editar(value.id, value.processo)"
+        ></p-button>
+
+        &nbsp;
+      </td>
+    </tr>
+  </ng-template>
+</p-table>

@@ -1,0 +1,21 @@
+<div class="field">
+  <label *ngIf="(label() ?? '') != ''">{{ label() }}</label>
+  <p-dropdown
+    [(ngModel)]="value"
+    (onFocus)="onTouched && onTouched()"
+    (onChange)="handleChange($event)"
+    [placeholder]="placeholder() ?? ''"
+    [options]="options()"
+    [dataKey]="dataKey()"
+    [optionValue]="optionValue()"
+    [optionLabel]="optionLabel()"
+    [autoDisplayFirst]="autoDisplayFirst()"
+    [disabled]="disabled"
+  ></p-dropdown>
+  <small
+    *ngIf="ngControl?.invalid && (ngControl?.dirty || ngControl?.touched)"
+    class="p-error block"
+  >
+    {{ errors }}
+  </small>
+</div>

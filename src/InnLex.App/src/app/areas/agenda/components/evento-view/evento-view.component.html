@@ -1,0 +1,117 @@
+<div class="dialog-body">
+  <div class="dialog-content">
+    <div class="col-12 mb-2">
+      <div class="flex flex-column min-w-max pb-4">
+        <div class="grid">
+          <span class="font-semibold col-12 md:col-3 xl:col-3">Título:</span>
+          <span class="col-12 md:col-9 xl:col-9">{{ evento?.titulo }}</span>
+        </div>
+        <div class="grid">
+          <span class="font-semibold col-12 md:col-3 xl:col-3">Dia Todo:</span>
+          <span class="col-12 md:col-9 xl:col-9">{{
+            evento?.diaTodo ? "Sim" : "Não"
+          }}</span>
+        </div>
+        <div class="grid">
+          <span class="font-semibold col-12 md:col-3 xl:col-3">De:</span>
+          <span class="col-12 md:col-9 xl:col-9" *ngIf="evento?.diaTodo">{{
+            evento?.dataInicio | date : "dd/MM/yyyy"
+          }}</span>
+          <span class="col-12 md:col-9 xl:col-9" *ngIf="!evento?.diaTodo"
+            >{{ evento?.dataInicio | date : "dd/MM/yyyy" }} das
+            {{ evento?.horaInicio | date : "HH:mm" }}</span
+          >
+        </div>
+        <div class="grid">
+          <span class="font-semibold col-12 md:col-3 xl:col-3">Até:</span>
+          <span class="col-12 md:col-9 xl:col-9" *ngIf="evento?.diaTodo">{{
+            evento?.dataFim | date : "dd/MM/yyyy"
+          }}</span>
+          <span class="col-12 md:col-9 xl:col-9" *ngIf="!evento?.diaTodo"
+            >{{ evento?.dataFim | date : "dd/MM/yyyy" }} as
+            {{ evento?.horaFim | date : "HH:mm" }}</span
+          >
+        </div>
+        <div class="grid">
+          <span class="font-semibold col-12 md:col-3 xl:col-3"
+            >Responsável:</span
+          >
+          <span class="col-12 md:col-9 xl:col-9">{{
+            evento?.responsavel
+          }}</span>
+        </div>
+        <div class="grid">
+          <span class="font-semibold col-12 md:col-3 xl:col-3"
+            >Endeço/Local:</span
+          >
+          <span class="col-12 md:col-9 xl:col-9">{{
+            evento?.enderecoLocal
+          }}</span>
+        </div>
+        <div class="grid">
+          <span class="font-semibold col-12 md:col-3 xl:col-3"
+            >Modalidade:</span
+          >
+          <span class="col-12 md:col-9 xl:col-9">{{
+            evento?.modalidadeDescricao
+          }}</span>
+        </div>
+        <div class="grid">
+          <span class="font-semibold col-12 md:col-3 xl:col-3"
+            >Observações:</span
+          >
+          <span class="col-12 md:col-9 xl:col-9">{{ evento?.observacao }}</span>
+        </div>
+        <div class="grid" *ngIf="evento?.atendimento">
+          <span class="font-semibold col-12 md:col-3 xl:col-3"
+            >Atendimento:</span
+          >
+          <span class="col-12 md:col-9 xl:col-9"
+            ><a
+              [routerLink]="[
+                '/atendimentos/visualizar/',
+                evento?.atendimento?.id
+              ]"
+              routerLinkActive="router-link-active"
+              class="link"
+              >{{ evento?.atendimento?.assunto }}</a
+            ></span
+          >
+        </div>
+        <div class="grid" *ngIf="evento?.caso">
+          <span class="font-semibold col-12 md:col-3 xl:col-3"
+            >{{ evento?.caso?.processo ? "Processo" : "Caso" }}:</span
+          >
+          <span class="col-12 md:col-9 xl:col-9"
+            ><a
+              [routerLink]="[
+                '/casos-processos/visualizar/' +
+                  (evento?.caso?.processo ? 'processo' : 'caso'),
+                evento?.caso?.id
+              ]"
+              routerLinkActive="router-link-active"
+              class="link"
+              >{{ evento?.caso?.titulo }}</a
+            ></span
+          >
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="p-dialog-footer dialog-footer">
+    <p-button
+      type="button"
+      label="Editar"
+      icon="fa-solid fa-edit"
+      styleClass="p-button-secondary"
+      (click)="editar()"
+    />
+    <p-button
+      type="button"
+      label="Fechar"
+      icon="fa-solid fa-close"
+      styleClass="p-button-secondary"
+      (click)="fechar()"
+    />
+  </div>
+</div>

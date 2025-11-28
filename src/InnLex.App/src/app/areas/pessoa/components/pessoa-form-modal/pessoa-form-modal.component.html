@@ -1,0 +1,25 @@
+<div class="modal-container">
+  <div class="modal-data">
+    <app-pessoas-form
+      [modal]="true"
+      [data]="{ id: config.data.id, nome: config.data.nome, action: config.data.action }"
+      (pessoaCadastrada)="pessoaCadastrada($event)"
+    ></app-pessoas-form>
+  </div>
+  <div class="modal-footer">
+    <p-button
+      type="button"
+      label="Salvar"
+      icon="fa-solid fa-eye"
+      class="mr-5"
+      (click)="salvar()"
+    />
+    <p-button
+      type="button"
+      label="Fechar"
+      icon="fa-solid fa-close"
+      styleClass="p-button-secondary"
+      (click)="fechar()"
+    />
+  </div>
+</div>
